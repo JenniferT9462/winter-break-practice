@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Change the page | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <p class="crumbs">
+        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2
+        Review <span aria-hidden="true">›</span> Lesson 3: Change the page
+      </p>
+
+      <div class="lesson" data-lesson="dom.html">
+        <section class="step" id="start">
+          <h1>Change the page</h1>
+          <p class="lede">
+            Use JavaScript to change what people see. You can watch your page
+            change as you work.
+          </p>
+          <p>There are 6 short steps. Click <strong>Next</strong> to begin.</p>
+        </section>
+
+        <section class="step" id="change-some-text">
+          <h2>Change some text</h2>
+          <p>This HTML is already on the page:</p>
+          <div class="code">
+            <pre>&lt;h1 id="title"&gt;My Cafe&lt;/h1&gt;</pre>
+          </div>
+          <p>Change the heading to say <strong>Sunny Cafe</strong>.</p>
+          <div
+            class="live"
+            data-live='{"mode": "js", "page": "&lt;h1 id=\"title\"&gt;My Cafe&lt;/h1&gt;", "css": "", "checks": [{"test": "document.querySelector(\"#title\").textContent.trim() === \"Sunny Cafe\"", "say": "The heading should say Sunny Cafe."}]}'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+const title = document.querySelector("#title");
+// write your code here
+</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Run my code</button>
+            <p class="result" role="status"></p>
+            <p class="preview-label">Your page:</p>
+            <iframe
+              class="preview"
+              title="Your page"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>Set <code>title.textContent</code>.</p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+const title = document.querySelector("#title");
+title.textContent = "Sunny Cafe";</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section class="step" id="count-the-clicks">
+          <h2>Count the clicks</h2>
+          <p>This HTML is already on the page:</p>
+          <div class="code">
+            <pre>
+&lt;button id="like"&gt;Like&lt;/button&gt;
+&lt;p id="number"&gt;0&lt;/p&gt;</pre
+            >
+          </div>
+          <p>Each time someone clicks the button, the number goes up by 1.</p>
+          <div
+            class="live"
+            data-live='{"mode": "js", "page": "&lt;button id=\"like\"&gt;Like&lt;/button&gt;\n&lt;p id=\"number\"&gt;0&lt;/p&gt;", "css": "", "checks": [{"test": "document.querySelector(\"#number\").textContent.trim() === \"0\"", "say": "The number should stay 0 until someone clicks."}, {"test": "(document.querySelector(\"#like\").click(), document.querySelector(\"#like\").click(), document.querySelector(\"#number\").textContent.trim() === \"2\")", "say": "After two clicks, the number should be 2."}]}'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="9"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+const button = document.querySelector("#like");
+const number = document.querySelector("#number");
+let count = 0;
+// write your code here
+</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Run my code</button>
+            <p class="result" role="status"></p>
+            <p class="preview-label">Your page:</p>
+            <iframe
+              class="preview"
+              title="Your page"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              Use <code>button.addEventListener("click", () =&gt; { })</code>.
+              Inside, add 1 to <code>count</code>. Then put
+              <code>count</code> in <code>number.textContent</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+const button = document.querySelector("#like");
+const number = document.querySelector("#number");
+let count = 0;
+
+button.addEventListener("click", () =&gt; {
+  count = count + 1;
+  number.textContent = count;
+});</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section class="step" id="add-one-item">
+          <h2>Add one item</h2>
+          <p>This HTML is already on the page:</p>
+          <div class="code">
+            <pre>
+&lt;ul id="list"&gt;
+  &lt;li&gt;Eggs&lt;/li&gt;
+&lt;/ul&gt;</pre
+            >
+          </div>
+          <p>Add <strong>Milk</strong> to the end of the list.</p>
+          <div
+            class="live"
+            data-live='{"mode": "js", "page": "&lt;ul id=\"list\"&gt;\n  &lt;li&gt;Eggs&lt;/li&gt;\n&lt;/ul&gt;", "css": "", "checks": [{"test": "document.querySelectorAll(\"#list li\").length === 2", "say": "The list should have 2 items."}, {"test": "document.querySelector(\"#list li:last-child\").textContent.trim() === \"Milk\"", "say": "The last item should say Milk."}]}'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+const list = document.querySelector("#list");
+// write your code here
+</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Run my code</button>
+            <p class="result" role="status"></p>
+            <p class="preview-label">Your page:</p>
+            <iframe
+              class="preview"
+              title="Your page"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              There are three steps. Make an <code>li</code> with
+              <code>document.createElement("li")</code>. Set its
+              <code>textContent</code>. Then <code>append</code> it to the list.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+const list = document.querySelector("#list");
+const item = document.createElement("li");
+item.textContent = "Milk";
+list.append(item);</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section class="step" id="build-a-list-from-an-array">
+          <h2>Build a list from an array</h2>
+          <p>This HTML is already on the page:</p>
+          <div class="code"><pre>&lt;ul id="animals"&gt;&lt;/ul&gt;</pre></div>
+          <p>Show every animal as a list item.</p>
+          <div
+            class="live"
+            data-live='{"mode": "js", "page": "&lt;ul id=\"animals\"&gt;&lt;/ul&gt;", "css": "", "checks": [{"test": "document.querySelectorAll(\"#animals li\").length === 3", "say": "The list should have 3 items."}, {"test": "[...document.querySelectorAll(\"#animals li\")].map((x) =&gt; x.textContent.trim()).join() === \"Cat,Dog,Fish\"", "say": "The items should say Cat, Dog and Fish, in that order."}]}'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="8"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+const animals = ["Cat", "Dog", "Fish"];
+const list = document.querySelector("#animals");
+// write your code here
+</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Run my code</button>
+            <p class="result" role="status"></p>
+            <p class="preview-label">Your page:</p>
+            <iframe
+              class="preview"
+              title="Your page"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              Use <code>animals.forEach((animal) =&gt; { })</code>. Inside, do
+              the same three steps as before.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+const animals = ["Cat", "Dog", "Fish"];
+const list = document.querySelector("#animals");
+
+animals.forEach((animal) =&gt; {
+  const item = document.createElement("li");
+  item.textContent = animal;
+  list.append(item);
+});</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section class="step" id="read-what-someone-typed">
+          <h2>Read what someone typed</h2>
+          <p>This HTML is already on the page:</p>
+          <div class="code">
+            <pre>
+&lt;label for="name"&gt;Your name&lt;/label&gt;
+&lt;input id="name"&gt;
+&lt;button id="hello"&gt;Say hello&lt;/button&gt;
+&lt;p id="message"&gt;&lt;/p&gt;</pre
+            >
+          </div>
+          <p>
+            When someone types Ana and clicks the button, show
+            <strong>Hi, Ana!</strong> It should work for any name.
+          </p>
+          <div
+            class="live"
+            data-live='{"mode": "js", "page": "&lt;label for=\"name\"&gt;Your name&lt;/label&gt;\n&lt;input id=\"name\"&gt;\n&lt;button id=\"hello\"&gt;Say hello&lt;/button&gt;\n&lt;p id=\"message\"&gt;&lt;/p&gt;", "css": "", "checks": [{"test": "(document.querySelector(\"#name\").value = \"Ana\", document.querySelector(\"#hello\").click(), document.querySelector(\"#message\").textContent.trim() === \"Hi, Ana!\")", "say": "When someone types Ana and clicks, the message should say Hi, Ana!"}, {"test": "(document.querySelector(\"#name\").value = \"Leo\", document.querySelector(\"#hello\").click(), document.querySelector(\"#message\").textContent.trim() === \"Hi, Leo!\")", "say": "It works for Ana but not for Leo. Read the name inside the click."}]}'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="9"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+const nameBox = document.querySelector("#name");
+const button = document.querySelector("#hello");
+const message = document.querySelector("#message");
+// write your code here
+</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Run my code</button>
+            <p class="result" role="status"></p>
+            <p class="preview-label">Your page:</p>
+            <iframe
+              class="preview"
+              title="Your page"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              Listen for the click. Inside, read <code>nameBox.value</code> and
+              put it in a template literal.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+const nameBox = document.querySelector("#name");
+const button = document.querySelector("#hello");
+const message = document.querySelector("#message");
+
+button.addEventListener("click", () =&gt; {
+  message.textContent = `Hi, ${nameBox.value}!`;
+});</pre
+              >
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <footer>
+        <span>Not graded. Use whatever helps.</span
+        ><span>Stuck? Ask in our Slack channel.</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

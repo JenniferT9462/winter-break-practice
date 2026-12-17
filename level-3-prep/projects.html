@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project ideas | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a
+          ><a href="projects.html" aria-current="page">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <p class="eyebrow">Level 3 prep</p>
+        <h1>Project ideas</h1>
+        <p class="lede">You do not need to do all four. Pick one you like.</p>
+      </div>
+
+      <div class="cards">
+        <section class="rc">
+          <h2>Habit tracker</h2>
+          <p>Keep a list of habits and check them off.</p>
+          <p><strong>Minimum requirements</strong></p>
+          <ul>
+            <li>A form to add a habit</li>
+            <li>A list that shows every habit</li>
+            <li>A button to mark a habit done</li>
+            <li>A button to remove a habit</li>
+            <li>Habits are still there after you refresh</li>
+          </ul>
+          <p><strong>Want more?</strong></p>
+          <ul>
+            <li>Show "3 of 5 done"</li>
+            <li>Add a button that clears all the checks for a new day</li>
+          </ul>
+          <p>
+            <strong>Start with:</strong> an array of habit objects, like
+            <code>{ id: 1, name: "Walk", done: false }</code>. Show it on the
+            page before you build the form.
+          </p>
+        </section>
+
+        <section class="rc">
+          <h2>Quiz game</h2>
+          <p>Make a quiz about something you love.</p>
+          <p><strong>Minimum requirements</strong></p>
+          <ul>
+            <li>At least 5 questions stored in an array of objects</li>
+            <li>One question on the screen at a time</li>
+            <li>Buttons for the answer choices</li>
+            <li>A message that says right or wrong</li>
+            <li>A final score and a Play again button</li>
+          </ul>
+          <p><strong>Want more?</strong></p>
+          <ul>
+            <li>Save the best score</li>
+            <li>Mix up the order of the questions</li>
+          </ul>
+          <p>
+            <strong>Start with:</strong> one question object with the question,
+            the choices and the answer. Get that one working first.
+          </p>
+        </section>
+
+        <section class="rc">
+          <h2>Show finder</h2>
+          <p>
+            Search for TV shows with the
+            <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener"
+              >TVMaze API</a
+            >. It does not need a key.
+          </p>
+          <p><strong>Minimum requirements</strong></p>
+          <ul>
+            <li>A search box and a button</li>
+            <li>Cards with the name, the picture and the language</li>
+            <li>A loading message while it waits</li>
+            <li>A message when nothing is found</li>
+            <li>A message when something goes wrong</li>
+          </ul>
+          <p><strong>Want more?</strong></p>
+          <ul>
+            <li>Save favorites</li>
+            <li>Filter the results by language</li>
+          </ul>
+          <p>
+            <strong>Start with:</strong> opening
+            <code>https://api.tvmaze.com/search/shows?q=garden</code> in your
+            browser. Look at the data before you write any code. Some shows have
+            no picture.
+          </p>
+        </section>
+
+        <section class="rc">
+          <h2>Budget tracker</h2>
+          <p>Type in what you spend and see the total.</p>
+          <p><strong>Minimum requirements</strong></p>
+          <ul>
+            <li>A form with a name, an amount and a category</li>
+            <li>A list that shows every expense</li>
+            <li>A total that updates by itself</li>
+            <li>A way to show only one category</li>
+            <li>Expenses are still there after you refresh</li>
+          </ul>
+          <p><strong>Want more?</strong></p>
+          <ul>
+            <li>Show a total for each category</li>
+            <li>Warn the user when they go over a limit</li>
+          </ul>
+          <p>
+            <strong>Start with:</strong> an array with 3 made-up expenses. Show
+            the list and the total before you build the form.
+          </p>
+        </section>
+      </div>
+
+      <section class="section">
+        <h2>Whichever one you pick, include</h2>
+        <ul>
+          <li>A GitHub repo with at least 5 commits</li>
+          <li>A README that says what it does and how to use it</li>
+          <li>A live link on GitHub Pages</li>
+          <li>A page that works on a phone</li>
+          <li>No API keys in your code</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Finished?</h2>
+        <p>
+          Share your live link in Slack and tell us one thing you figured out.
+          Keep the project. Later, you can rebuild it in React.
+        </p>
+      </section>
+
+      <footer><a href="index.html">← Back to Home</a></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

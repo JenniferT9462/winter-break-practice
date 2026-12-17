@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript warm-up | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <p class="crumbs">
+        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2
+        Review <span aria-hidden="true">›</span> Lesson 1: JavaScript warm-up
+      </p>
+
+      <div class="lesson" data-lesson="challenges.html">
+        <section class="step" id="start" data-kind="Read" data-title="Start">
+          <h1>JavaScript warm-up</h1>
+          <p class="lede">
+            Warm up your JavaScript. You type your code right on the page, and
+            the page checks it for you.
+          </p>
+          <p>There are 7 short steps. Click <strong>Next</strong> to begin.</p>
+        </section>
+
+        <section
+          class="step"
+          id="say-hello"
+          data-kind="Read"
+          data-title="Say hello"
+        >
+          <h2>Say hello</h2>
+          <p>Finish the function so it says hello to any name.</p>
+          <ul>
+            <li>
+              <code>greet("Ana")</code> should give back
+              <code>"Hello, Ana!"</code>
+            </li>
+            <li>
+              <code>greet("Leo")</code> should give back
+              <code>"Hello, Leo!"</code>
+            </li>
+          </ul>
+          <div
+            class="try"
+            data-tests='[{"call": "greet(\"Ana\")", "show": "\"Hello, Ana!\"", "want": "Hello, Ana!"}, {"call": "greet(\"Leo\")", "show": "\"Hello, Leo!\"", "want": "Hello, Leo!"}]'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+function greet(name) {
+  // write your code here
+}</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Check my code</button>
+            <p class="result" role="status"></p>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              Use <code>return</code> and a template literal with
+              <code>${name}</code> inside.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+function greet(name) {
+  return `Hello, ${name}!`;
+}</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="ticket-price"
+          data-kind="Read"
+          data-title="Ticket price"
+        >
+          <h2>Ticket price</h2>
+          <p>Children under 18 pay 8. Everyone else pays 12.</p>
+          <ul>
+            <li>
+              <code>ticketPrice(10)</code> should give back <code>8</code>
+            </li>
+            <li>
+              <code>ticketPrice(18)</code> should give back <code>12</code>
+            </li>
+            <li>
+              <code>ticketPrice(40)</code> should give back <code>12</code>
+            </li>
+          </ul>
+          <div
+            class="try"
+            data-tests='[{"call": "ticketPrice(10)", "show": "8", "want": 8}, {"call": "ticketPrice(18)", "show": "12", "want": 12}, {"call": "ticketPrice(40)", "show": "12", "want": 12}]'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+function ticketPrice(age) {
+  // write your code here
+}</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Check my code</button>
+            <p class="result" role="status"></p>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>Use <code>if (age &lt; 18)</code>.</p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+function ticketPrice(age) {
+  if (age &lt; 18) {
+    return 8;
+  }
+  return 12;
+}</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="add-them-up"
+          data-kind="Read"
+          data-title="Add them up"
+        >
+          <h2>Add them up</h2>
+          <p>Add all the numbers in the list. Use a loop.</p>
+          <ul>
+            <li>
+              <code>addAll([1, 2, 3])</code> should give back <code>6</code>
+            </li>
+            <li>
+              <code>addAll([10, 5])</code> should give back <code>15</code>
+            </li>
+          </ul>
+          <div
+            class="try"
+            data-tests='[{"call": "addAll([1, 2, 3])", "show": "6", "want": 6}, {"call": "addAll([10, 5])", "show": "15", "want": 15}]'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="10"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+function addAll(numbers) {
+  let total = 0;
+  // write your loop here
+
+  return total;
+}</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Check my code</button>
+            <p class="result" role="status"></p>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              Use <code>for (const number of numbers)</code>. Inside the loop,
+              add <code>number</code> to <code>total</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+function addAll(numbers) {
+  let total = 0;
+  for (const number of numbers) {
+    total = total + number;
+  }
+  return total;
+}</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="get-the-titles"
+          data-kind="Read"
+          data-title="Get the titles"
+        >
+          <h2>Get the titles</h2>
+          <p>Here is the list of books:</p>
+          <div class="code">
+            <pre>
+const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre
+            >
+          </div>
+          <p>Give back a list with only the titles. Use <code>map</code>.</p>
+          <ul>
+            <li>
+              <code>getTitles(books)</code> should give back
+              <code>["Holes", "Wonder", "Hatchet"]</code>
+            </li>
+          </ul>
+          <div
+            class="try"
+            data-tests='[{"call": "getTitles(books)", "show": "[\"Holes\", \"Wonder\", \"Hatchet\"]", "want": ["Holes", "Wonder", "Hatchet"]}]'
+            data-setup='const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+function getTitles(books) {
+  // write your code here
+}</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Check my code</button>
+            <p class="result" role="status"></p>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              <code>map</code> makes one new item for each book. For each book,
+              you want <code>book.title</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+function getTitles(books) {
+  return books.map((book) =&gt; book.title);
+}</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="find-the-long-books"
+          data-kind="Read"
+          data-title="Find the long books"
+        >
+          <h2>Find the long books</h2>
+          <p>Here is the list of books:</p>
+          <div class="code">
+            <pre>
+const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre
+            >
+          </div>
+          <p>
+            Give back only the books with more than 200 pages. Use
+            <code>filter</code>.
+          </p>
+          <ul>
+            <li>
+              <code>getLongBooks(books).length</code> should give back
+              <code>2</code>
+            </li>
+            <li>
+              <code>getLongBooks(books)[0].title</code> should give back
+              <code>"Holes"</code>
+            </li>
+          </ul>
+          <div
+            class="try"
+            data-tests='[{"call": "getLongBooks(books).length", "show": "2", "want": 2}, {"call": "getLongBooks(books)[0].title", "show": "\"Holes\"", "want": "Holes"}]'
+            data-setup='const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+function getLongBooks(books) {
+  // write your code here
+}</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Check my code</button>
+            <p class="result" role="status"></p>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              <code>filter</code> keeps a book when your test is true. The test
+              is <code>book.pages &gt; 200</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+function getLongBooks(books) {
+  return books.filter((book) =&gt; book.pages &gt; 200);
+}</pre
+              >
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="remove-a-book"
+          data-kind="Read"
+          data-title="Remove a book"
+        >
+          <h2>Remove a book</h2>
+          <p>Here is the list of books:</p>
+          <div class="code">
+            <pre>
+const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre
+            >
+          </div>
+          <p>
+            Give back every book except the one with this id. React apps remove
+            items this way.
+          </p>
+          <ul>
+            <li>
+              <code>removeBook(books, 2).length</code> should give back
+              <code>2</code>
+            </li>
+            <li>
+              <code>removeBook(books, 2)[1].title</code> should give back
+              <code>"Hatchet"</code>
+            </li>
+            <li>
+              <code>removeBook(books, 1)[0].title</code> should give back
+              <code>"Wonder"</code>
+            </li>
+          </ul>
+          <div
+            class="try"
+            data-tests='[{"call": "removeBook(books, 2).length", "show": "2", "want": 2}, {"call": "removeBook(books, 2)[1].title", "show": "\"Hatchet\"", "want": "Hatchet"}, {"call": "removeBook(books, 1)[0].title", "show": "\"Wonder\"", "want": "Wonder"}]'
+            data-setup='const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];'
+          >
+            <label
+              >Type your code here:
+              <textarea
+                class="editor"
+                rows="7"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+function removeBook(books, id) {
+  // write your code here
+}</textarea
+              >
+            </label>
+            <button type="button" class="btn main check">Check my code</button>
+            <p class="result" role="status"></p>
+          </div>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>
+              Use <code>filter</code>. Keep a book when
+              <code>book.id !== id</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show me one answer</summary>
+            <div class="code">
+              <pre>
+function removeBook(books, id) {
+  return books.filter((book) =&gt; book.id !== id);
+}</pre
+              >
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <footer>
+        <span>Not graded. Use whatever helps.</span
+        ><span>Stuck? Ask in our Slack channel.</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

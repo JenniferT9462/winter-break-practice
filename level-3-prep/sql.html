@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQL 101 | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <p class="crumbs">
+        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 3
+        Prep <span aria-hidden="true">›</span> Lesson 4: SQL 101
+      </p>
+
+      <div class="lesson" data-lesson="sql.html">
+        <section class="step" id="start" data-kind="Read" data-title="Start">
+          <h1>SQL 101</h1>
+          <p class="lede">
+            SQL is the language you use to ask a database for data and to change
+            that data.
+          </p>
+          <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+        </section>
+
+        <section
+          class="step"
+          id="what-a-database-is"
+          data-kind="Read"
+          data-title="What a database is"
+        >
+          <h2>What a database is</h2>
+          <p>
+            A database stores data so it is still there after the page closes.
+            Many databases keep data in <strong>tables</strong>, like a
+            spreadsheet.
+          </p>
+          <ul>
+            <li>A <strong>row</strong> is one item, like one taco.</li>
+            <li>
+              A <strong>column</strong> is one fact about every item, like
+              price.
+            </li>
+          </ul>
+        </section>
+
+        <section
+          class="step"
+          id="our-example-table-menu"
+          data-kind="Read"
+          data-title="Our example table: <code>menu</code>"
+        >
+          <h2>Our example table: <code>menu</code></h2>
+          <p>Every example on this page uses this table.</p>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>id</th>
+                  <th>name</th>
+                  <th>price</th>
+                  <th>category</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Taco</td>
+                  <td>4</td>
+                  <td>main</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Burrito</td>
+                  <td>9</td>
+                  <td>main</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Churro</td>
+                  <td>3</td>
+                  <td>dessert</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Lemonade</td>
+                  <td>3</td>
+                  <td>drink</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="you-already-know-the-idea"
+          data-kind="Read"
+          data-title="You already know the idea"
+        >
+          <h2>You already know the idea</h2>
+          <p>A table is a lot like an array of objects.</p>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>JavaScript</th>
+                  <th>SQL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Array of objects</td>
+                  <td>Table</td>
+                </tr>
+                <tr>
+                  <td>One object</td>
+                  <td>Row</td>
+                </tr>
+                <tr>
+                  <td>Property</td>
+                  <td>Column</td>
+                </tr>
+                <tr>
+                  <td><code>filter</code></td>
+                  <td><code>WHERE</code></td>
+                </tr>
+                <tr>
+                  <td><code>sort</code></td>
+                  <td><code>ORDER BY</code></td>
+                </tr>
+                <tr>
+                  <td><code>===</code></td>
+                  <td><code>=</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="get-data-select"
+          data-kind="Read"
+          data-title="Get data: SELECT"
+        >
+          <h2>Get data: SELECT</h2>
+          <p>Get two columns from every row:</p>
+          <div class="code">
+            <pre>
+SELECT name, price
+FROM menu;</pre
+            >
+          </div>
+          <p>Get every column:</p>
+          <div class="code">
+            <pre>
+SELECT *
+FROM menu;</pre
+            >
+          </div>
+          <details>
+            <summary>See the menu table</summary>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>price</th>
+                    <th>category</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Taco</td>
+                    <td>4</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Burrito</td>
+                    <td>9</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Churro</td>
+                    <td>3</td>
+                    <td>dessert</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Lemonade</td>
+                    <td>3</td>
+                    <td>drink</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="pick-rows-where"
+          data-kind="Read"
+          data-title="Pick rows: WHERE"
+        >
+          <h2>Pick rows: WHERE</h2>
+          <p>This gets the Churro and the Lemonade:</p>
+          <div class="code">
+            <pre>
+SELECT name
+FROM menu
+WHERE price &lt; 4;</pre
+            >
+          </div>
+          <p>Put text in single quotes. This gets the Taco and the Burrito:</p>
+          <div class="code">
+            <pre>
+SELECT name
+FROM menu
+WHERE category = 'main';</pre
+            >
+          </div>
+          <details>
+            <summary>See the menu table</summary>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>price</th>
+                    <th>category</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Taco</td>
+                    <td>4</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Burrito</td>
+                    <td>9</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Churro</td>
+                    <td>3</td>
+                    <td>dessert</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Lemonade</td>
+                    <td>3</td>
+                    <td>drink</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="put-rows-in-order-order-by"
+          data-kind="Read"
+          data-title="Put rows in order: ORDER BY"
+        >
+          <h2>Put rows in order: ORDER BY</h2>
+          <p>Highest price first. <code>DESC</code> means going down.</p>
+          <div class="code">
+            <pre>
+SELECT name, price
+FROM menu
+ORDER BY price DESC;</pre
+            >
+          </div>
+          <details>
+            <summary>See the menu table</summary>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>price</th>
+                    <th>category</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Taco</td>
+                    <td>4</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Burrito</td>
+                    <td>9</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Churro</td>
+                    <td>3</td>
+                    <td>dessert</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Lemonade</td>
+                    <td>3</td>
+                    <td>drink</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="which-rows-come-back"
+          data-kind="Quiz"
+          data-title="Which rows come back?"
+        >
+          <h2>Which rows come back?</h2>
+          <div class="code">
+            <pre>
+SELECT name
+FROM menu
+WHERE price &gt; 3
+ORDER BY price DESC;</pre
+            >
+          </div>
+          <details>
+            <summary>See the menu table</summary>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>price</th>
+                    <th>category</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Taco</td>
+                    <td>4</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Burrito</td>
+                    <td>9</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Churro</td>
+                    <td>3</td>
+                    <td>dessert</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Lemonade</td>
+                    <td>3</td>
+                    <td>drink</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p>Which names do you get back, in order?</p>
+          <div class="quiz" data-answer="0">
+            <button type="button" class="choice">Burrito, Taco</button>
+            <button type="button" class="choice">Taco, Burrito</button>
+            <button type="button" class="choice">
+              Burrito, Taco, Churro, Lemonade
+            </button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              <code>WHERE</code> keeps prices above 3. <code>DESC</code> puts
+              the highest price first.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="put-the-query-in-order"
+          data-kind="Puzzle"
+          data-title="Put the query in order"
+        >
+          <h2>Put the query in order</h2>
+          <p>Get the name and price of every main dish, lowest price first.</p>
+          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+          <ol class="puzzle">
+            <li><code>SELECT name, price</code></li>
+            <li><code>FROM menu</code></li>
+            <li><code>WHERE category = 'main'</code></li>
+            <li><code>ORDER BY price;</code></li>
+          </ol>
+        </section>
+
+        <section
+          class="step"
+          id="the-four-things-apps-do-crud"
+          data-kind="Read"
+          data-title="The four things apps do (CRUD)"
+        >
+          <h2>The four things apps do (CRUD)</h2>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>SQL word</th>
+                  <th>API method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Create</td>
+                  <td><code>INSERT</code></td>
+                  <td>POST</td>
+                </tr>
+                <tr>
+                  <td>Read</td>
+                  <td><code>SELECT</code></td>
+                  <td>GET</td>
+                </tr>
+                <tr>
+                  <td>Update</td>
+                  <td><code>UPDATE</code></td>
+                  <td>PUT or PATCH</td>
+                </tr>
+                <tr>
+                  <td>Delete</td>
+                  <td><code>DELETE</code></td>
+                  <td>DELETE</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Add Nachos:</p>
+          <div class="code">
+            <pre>
+INSERT INTO menu (id, name, price, category)
+VALUES (5, 'Nachos', 7, 'main');</pre
+            >
+          </div>
+          <p>Change the Taco's price:</p>
+          <div class="code">
+            <pre>
+UPDATE menu
+SET price = 5
+WHERE id = 1;</pre
+            >
+          </div>
+          <p>Remove the Lemonade:</p>
+          <div class="code">
+            <pre>
+DELETE FROM menu
+WHERE id = 4;</pre
+            >
+          </div>
+          <details>
+            <summary>See the menu table</summary>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>price</th>
+                    <th>category</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Taco</td>
+                    <td>4</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Burrito</td>
+                    <td>9</td>
+                    <td>main</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Churro</td>
+                    <td>3</td>
+                    <td>dessert</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Lemonade</td>
+                    <td>3</td>
+                    <td>drink</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="try-it-no-install-needed"
+          data-kind="Practice"
+          data-title="Try it (no install needed)"
+        >
+          <h2>Try it (no install needed)</h2>
+          <ol>
+            <li>
+              Open
+              <a
+                href="https://sqlzoo.net/wiki/SELECT_basics"
+                target="_blank"
+                rel="noopener"
+                >SQLZoo: SELECT basics</a
+              >. It uses a table named <code>world</code>, with one row for each
+              country.
+            </li>
+            <li>
+              Read question 1. Change the query so it answers the question.
+            </li>
+            <li>Submit it and look at the result.</li>
+            <li>Finish the questions on that page.</li>
+          </ol>
+          <p>
+            If SQLZoo is slow or down, use
+            <a href="https://sqlbolt.com/" target="_blank" rel="noopener"
+              >SQLBolt</a
+            >.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="check-yourself"
+          data-kind="Review"
+          data-title="Check yourself"
+        >
+          <h2>Check yourself</h2>
+          <p>Say your answer out loud first. Then open it.</p>
+          <details>
+            <summary>
+              What is the difference between a row and a column?
+            </summary>
+            <p>A row is one item. A column is one fact about every item.</p>
+          </details>
+          <details>
+            <summary>Which word picks only some rows?</summary>
+            <p><code>WHERE</code></p>
+          </details>
+          <details>
+            <summary>
+              What happens if you run <code>DELETE FROM menu;</code> with no
+              <code>WHERE</code>?
+            </summary>
+            <p>It deletes every row in the table.</p>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="common-mix-ups"
+          data-kind="Read"
+          data-title="Common mix-ups"
+        >
+          <h2>Common mix-ups</h2>
+          <div class="pit-grid">
+            <div class="pit">
+              <p class="bad">UPDATE or DELETE without WHERE</p>
+              <p class="fix">
+                It changes every row. Write the <code>WHERE</code> first.
+              </p>
+            </div>
+            <div class="pit">
+              <p class="bad">WHERE price === 4</p>
+              <p class="fix">
+                SQL uses one equals sign: <code>WHERE price = 4</code>
+              </p>
+            </div>
+            <div class="pit">
+              <p class="bad">WHERE name = "Taco"</p>
+              <p class="fix">
+                Use single quotes for text: <code>WHERE name = 'Taco'</code>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="videos-and-links"
+          data-kind="Read"
+          data-title="Videos and links"
+        >
+          <h2>Videos and links</h2>
+          <h3>Videos</h3>
+          <div class="links">
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=zsjvFFKOm3c"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">SQL Explained in 100 Seconds</span
+                ><span class="lk-host">Fireship · 2 min</span></span
+              >
+              <p class="lk-desc">
+                Start here for the big picture. It moves fast.
+              </p></a
+            >
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=H0yHQS5jWpU"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">SELECT, FROM, WHERE in SQL</span
+                ><span class="lk-host">Russell · 4 min</span></span
+              >
+              <p class="lk-desc">The three words you will use most</p></a
+            >
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=5OdVJbNCSso"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">SQL Full Course</span
+                ><span class="lk-host">Bro Code · 3 hr</span></span
+              >
+              <p class="lk-desc">Optional. Watch one topic at a time.</p></a
+            >
+          </div>
+          <h3>Read more</h3>
+          <div class="links">
+            <a
+              class="lk"
+              href="https://sqlzoo.net/wiki/SQL_Tutorial"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">SQLZoo</span
+                ><span class="lk-host">sqlzoo.net</span></span
+              >
+              <p class="lk-desc">Practice in the browser, easy to hard</p></a
+            >
+            <a
+              class="lk"
+              href="https://sqlbolt.com/"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">SQLBolt</span
+                ><span class="lk-host">sqlbolt.com</span></span
+              >
+              <p class="lk-desc">
+                Short lessons with practice on the same page
+              </p></a
+            >
+            <a
+              class="lk"
+              href="https://supabase.com/docs"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">Supabase docs</span
+                ><span class="lk-host">supabase.com</span></span
+              >
+              <p class="lk-desc">
+                The database tool you will use in Level 3. Just look around.
+              </p></a
+            >
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>Not graded. Use whatever helps.</span
+        ><span>Stuck? Ask in our Slack channel.</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

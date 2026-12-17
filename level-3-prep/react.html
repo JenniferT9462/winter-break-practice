@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React 101 | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <p class="crumbs">
+        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 3
+        Prep <span aria-hidden="true">›</span> Lesson 3: React 101
+      </p>
+
+      <div class="lesson" data-lesson="react.html">
+        <section class="step" id="start" data-kind="Read" data-title="Start">
+          <h1>React 101</h1>
+          <p class="lede">
+            React is a JavaScript library for building pages out of small,
+            reusable pieces called components.
+          </p>
+          <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+        </section>
+
+        <section
+          class="step"
+          id="you-already-know-the-idea"
+          data-kind="Read"
+          data-title="You already know the idea"
+        >
+          <h2>You already know the idea</h2>
+          <p>
+            In Level 2 you changed the page yourself. In React you describe what
+            the page should look like, and React updates it.
+          </p>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Level 2</th>
+                  <th>React</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>createElement</code></td>
+                  <td>Write the tag right in your JavaScript (JSX)</td>
+                </tr>
+                <tr>
+                  <td><code>addEventListener</code></td>
+                  <td><code>onClick={...}</code></td>
+                </tr>
+                <tr>
+                  <td>A variable plus <code>textContent</code></td>
+                  <td>State</td>
+                </tr>
+                <tr>
+                  <td><code>forEach</code> plus <code>append</code></td>
+                  <td><code>map</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="component"
+          data-kind="Read"
+          data-title="Component"
+        >
+          <h2>Component</h2>
+          <p>
+            A component is a function that returns what to show on the page. Its
+            name starts with a capital letter.
+          </p>
+          <div class="code">
+            <pre>
+function Welcome() {
+  return &lt;h1&gt;Welcome to the truck!&lt;/h1&gt;;
+}</pre
+            >
+          </div>
+          <p>You use it like a tag: <code>&lt;Welcome /&gt;</code></p>
+        </section>
+
+        <section class="step" id="jsx" data-kind="Read" data-title="JSX">
+          <h2>JSX</h2>
+          <p>
+            JSX looks like HTML, but it lives inside JavaScript. A few things
+            change:
+          </p>
+          <ul>
+            <li>Use <code>className</code>, not <code>class</code>.</li>
+            <li>Close every tag: <code>&lt;img /&gt;</code></li>
+            <li>Put JavaScript inside <code>{ }</code>.</li>
+            <li>Return one outer element.</li>
+          </ul>
+        </section>
+
+        <section class="step" id="props" data-kind="Read" data-title="Props">
+          <h2>Props</h2>
+          <p>
+            Props are values you pass into a component, like arguments to a
+            function.
+          </p>
+          <div class="code">
+            <pre>
+function MenuItem({ name, price }) {
+  return &lt;p&gt;{name}: ${price}&lt;/p&gt;;
+}
+
+function Menu() {
+  return (
+    &lt;div&gt;
+      &lt;MenuItem name="Taco" price={4} /&gt;
+      &lt;MenuItem name="Burrito" price={9} /&gt;
+    &lt;/div&gt;
+  );
+}</pre
+            >
+          </div>
+          <p>
+            The <code>$</code> is just a dollar sign. The
+            <code>{price}</code> part is the value.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="put-the-component-in-order"
+          data-kind="Puzzle"
+          data-title="Put the component in order"
+        >
+          <h2>Put the component in order</h2>
+          <p>Make a component that shows a price.</p>
+          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+          <ol class="puzzle">
+            <li><code>function Price({ amount }) {</code></li>
+            <li><code> return (</code></li>
+            <li><code> &lt;p&gt;</code></li>
+            <li><code> ${amount}</code></li>
+            <li><code> &lt;/p&gt;</code></li>
+            <li><code> );</code></li>
+            <li><code>}</code></li>
+          </ol>
+        </section>
+
+        <section class="step" id="state" data-kind="Read" data-title="State">
+          <h2>State</h2>
+          <p>
+            State is data a component remembers. When state changes, React
+            updates the page.
+          </p>
+          <div class="code">
+            <pre>
+import { useState } from "react";
+
+function OrderCounter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+      Orders: {count}
+    &lt;/button&gt;
+  );
+}</pre
+            >
+          </div>
+          <ul>
+            <li><code>count</code> is the value right now.</li>
+            <li><code>setCount</code> is the function that changes it.</li>
+            <li><code>0</code> is the starting value.</li>
+          </ul>
+        </section>
+
+        <section
+          class="step"
+          id="what-does-the-button-say"
+          data-kind="Quiz"
+          data-title="What does the button say?"
+        >
+          <h2>What does the button say?</h2>
+          <div class="code">
+            <pre>
+function OrderCounter() {
+  const [count, setCount] = useState(5);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+      Orders: {count}
+    &lt;/button&gt;
+  );
+}</pre
+            >
+          </div>
+          <p>
+            The page loads, and you click the button two times. What does it
+            say?
+          </p>
+          <div class="quiz" data-answer="2">
+            <button type="button" class="choice">Orders: 2</button>
+            <button type="button" class="choice">Orders: 5</button>
+            <button type="button" class="choice">Orders: 7</button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              The count starts at 5. Each click adds 1, so two clicks make it 7.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="show-a-list"
+          data-kind="Read"
+          data-title="Show a list"
+        >
+          <h2>Show a list</h2>
+          <p>
+            Use <code>map</code> to turn each object into a piece of the page.
+            The <code>key</code> helps React tell the items apart.
+          </p>
+          <div class="code">
+            <pre>
+const items = [
+  { id: 1, name: "Taco" },
+  { id: 2, name: "Burrito" },
+];
+
+function MenuList() {
+  return (
+    &lt;ul&gt;
+      {items.map((item) =&gt; (
+        &lt;li key={item.id}&gt;{item.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</pre
+            >
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="javascript-to-brush-up-on"
+          data-kind="Read"
+          data-title="JavaScript to brush up on"
+        >
+          <h2>JavaScript to brush up on</h2>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Practice this</th>
+                  <th>React uses it for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Arrow functions</td>
+                  <td>Clicks and lists</td>
+                </tr>
+                <tr>
+                  <td>Objects and arrays</td>
+                  <td>Props and lists</td>
+                </tr>
+                <tr>
+                  <td><code>map</code> and <code>filter</code></td>
+                  <td>Showing and removing items</td>
+                </tr>
+                <tr>
+                  <td><code>const { name } = item;</code></td>
+                  <td>Reading props</td>
+                </tr>
+                <tr>
+                  <td><code>isOpen ? "Open" : "Closed"</code></td>
+                  <td>Showing one thing or another</td>
+                </tr>
+                <tr>
+                  <td><code>import</code> and <code>export</code></td>
+                  <td>Sharing components between files</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="try-it-no-install-needed"
+          data-kind="Practice"
+          data-title="Try it (no install needed)"
+        >
+          <h2>Try it (no install needed)</h2>
+          <ol>
+            <li>
+              Open
+              <a
+                href="https://react.dev/learn/your-first-component"
+                target="_blank"
+                rel="noopener"
+                >Your First Component</a
+              >.
+            </li>
+            <li>Find the first code editor on the page. You can type in it.</li>
+            <li>Change the text inside a tag. The preview updates.</li>
+            <li>
+              Open
+              <a
+                href="https://react.dev/learn/state-a-components-memory"
+                target="_blank"
+                rel="noopener"
+                >State: A Component's Memory</a
+              >.
+            </li>
+            <li>
+              Find an example that uses <code>useState</code>. Change its
+              starting value and see what happens.
+            </li>
+          </ol>
+          <p>
+            Want more? Build the
+            <a
+              href="https://react.dev/learn/tutorial-tic-tac-toe"
+              target="_blank"
+              rel="noopener"
+              >Tic-Tac-Toe tutorial</a
+            >.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="check-yourself"
+          data-kind="Review"
+          data-title="Check yourself"
+        >
+          <h2>Check yourself</h2>
+          <p>Say your answer out loud first. Then open it.</p>
+          <details>
+            <summary>What is a component?</summary>
+            <p>A function that returns what to show on the page.</p>
+          </details>
+          <details>
+            <summary>What is the difference between props and state?</summary>
+            <p>
+              Props are passed in from outside. State is data the component
+              remembers and can change.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Why use <code>setCount</code> instead of changing
+              <code>count</code> yourself?
+            </summary>
+            <p>
+              <code>setCount</code> tells React the data changed, so React
+              updates the page.
+            </p>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="common-mix-ups"
+          data-kind="Read"
+          data-title="Common mix-ups"
+        >
+          <h2>Common mix-ups</h2>
+          <div class="pit-grid">
+            <div class="pit">
+              <p class="bad">My component does not show up</p>
+              <p class="fix">
+                Check the name. <code>&lt;menuItem /&gt;</code> is treated like
+                an HTML tag. <code>&lt;MenuItem /&gt;</code> is a component.
+              </p>
+            </div>
+            <div class="pit">
+              <p class="bad">The code runs before anyone clicks</p>
+              <p class="fix">
+                <code>onClick={save()}</code> calls the function now.
+                <code>onClick={save}</code> waits for the click.
+              </p>
+            </div>
+            <div class="pit">
+              <p class="bad">React is a language</p>
+              <p class="fix">
+                React is a library. The language is still JavaScript.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="videos-and-links"
+          data-kind="Read"
+          data-title="Videos and links"
+        >
+          <h2>Videos and links</h2>
+          <h3>Videos</h3>
+          <div class="links">
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=Tn6-PIqc4UM"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">React in 100 Seconds</span
+                ><span class="lk-host">Fireship · 2 min</span></span
+              >
+              <p class="lk-desc">
+                Start here for the big picture. It moves fast.
+              </p></a
+            >
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=Rh3tobg7hEo"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">Learn React With This One Project</span
+                ><span class="lk-host">Web Dev Simplified · 43 min</span></span
+              >
+              <p class="lk-desc">
+                Build one small project from start to finish
+              </p></a
+            >
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=CgkZ7MvWUAA"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">React Full Course</span
+                ><span class="lk-host">Bro Code · 4 hr 43 min</span></span
+              >
+              <p class="lk-desc">Optional. Watch one topic at a time.</p></a
+            >
+          </div>
+          <h3>Read more</h3>
+          <div class="links">
+            <a
+              class="lk"
+              href="https://react.dev/learn"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">React: Learn</span
+                ><span class="lk-host">react.dev</span></span
+              >
+              <p class="lk-desc">
+                The official guide. This is the best one to bookmark.
+              </p></a
+            >
+            <a
+              class="lk"
+              href="https://react.dev/learn/thinking-in-react"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">Thinking in React</span
+                ><span class="lk-host">react.dev</span></span
+              >
+              <p class="lk-desc">How to split a page into components</p></a
+            >
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>Not graded. Use whatever helps.</span
+        ><span>Stuck? Ask in our Slack channel.</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

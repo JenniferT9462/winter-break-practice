@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git and GitHub | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <p class="crumbs">
+        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2
+        Review <span aria-hidden="true">›</span> Lesson 6: Git and GitHub
+      </p>
+
+      <div class="lesson" data-lesson="git.html">
+        <section class="step" id="start">
+          <h1>Git and GitHub</h1>
+          <p class="lede">Practice saving your work and sharing it.</p>
+          <p>There are 7 short steps. Click <strong>Next</strong> to begin.</p>
+        </section>
+
+        <section class="step" id="save-your-work">
+          <h2>Save your work</h2>
+          <p>You changed a file. Put these in order to get it on GitHub.</p>
+          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+          <ol class="puzzle">
+            <li><code>git add .</code></li>
+            <li><code>git commit -m "Add menu"</code></li>
+            <li><code>git push</code></li>
+          </ol>
+        </section>
+
+        <section class="step" id="what-changed">
+          <h2>What changed?</h2>
+          <p>You forgot which files you changed. Which command shows you?</p>
+          <div class="quiz" data-answer="0">
+            <button type="button" class="choice">
+              <code>git status</code>
+            </button>
+            <button type="button" class="choice"><code>git push</code></button>
+            <button type="button" class="choice"><code>git clone</code></button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              <code>git status</code> lists your changed files and tells you
+              which branch you are on. It never changes anything.
+            </p>
+          </div>
+        </section>
+
+        <section class="step" id="pick-the-best-message">
+          <h2>Pick the best message</h2>
+          <p>Which commit message helps your team the most?</p>
+          <div class="quiz" data-answer="1">
+            <button type="button" class="choice"><code>stuff</code></button>
+            <button type="button" class="choice">
+              <code>Fix broken menu link</code>
+            </button>
+            <button type="button" class="choice">
+              <code>final final 2</code>
+            </button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              A good message says what changed. Later, you can find that change
+              without opening every file.
+            </p>
+          </div>
+        </section>
+
+        <section class="step" id="work-on-a-branch">
+          <h2>Work on a branch</h2>
+          <p>
+            Make a branch named dev, save your work there, and send it to
+            GitHub.
+          </p>
+          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+          <ol class="puzzle">
+            <li><code>git switch -c dev</code></li>
+            <li><code>git add .</code></li>
+            <li><code>git commit -m "Add contact form"</code></li>
+            <li><code>git push -u origin dev</code></li>
+          </ol>
+        </section>
+
+        <section class="step" id="fix-a-merge-conflict">
+          <h2>Fix a merge conflict</h2>
+          <div class="code">
+            <pre>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;h1&gt;Sunny Cafe&lt;/h1&gt;
+=======
+&lt;h1&gt;Sunny Day Cafe&lt;/h1&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; dev</pre
+            >
+          </div>
+          <p>You see this in your file. What do you do?</p>
+          <div class="quiz" data-answer="1">
+            <button type="button" class="choice">Delete the whole file.</button>
+            <button type="button" class="choice">
+              Keep the line you want and delete the three marker lines. Then
+              commit.
+            </button>
+            <button type="button" class="choice">
+              Close VS Code and open it again.
+            </button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              Git found two versions of the same line and needs you to choose.
+              The marker lines start with &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======
+              and &gt;&gt;&gt;&gt;&gt;&gt;&gt;.
+            </p>
+          </div>
+        </section>
+
+        <section class="step" id="keep-a-file-off-github">
+          <h2>Keep a file off GitHub</h2>
+          <p>
+            You have a file named <code>.env</code> with a secret key in it. How
+            do you keep it off GitHub?
+          </p>
+          <div class="quiz" data-answer="2">
+            <button type="button" class="choice">Give it a longer name.</button>
+            <button type="button" class="choice">
+              Commit it and delete it later.
+            </button>
+            <button type="button" class="choice">
+              Add <code>.env</code> to <code>.gitignore</code> before you
+              commit.
+            </button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              Git skips the files listed in <code>.gitignore</code>. Deleting it
+              later does not help, because old commits still have it.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>Not graded. Use whatever helps.</span
+        ><span>Stuck? Ask in our Slack channel.</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

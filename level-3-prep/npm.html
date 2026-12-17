@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>npm 101 | Prometheus</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
+          <span
+            >Prometheus<span class="tagline"
+              >The Titan who brought people fire. Keep yours lit.</span
+            ></span
+          ></a
+        >
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="words.html">Words</a>
+        </nav>
+      </header>
+
+      <p class="crumbs">
+        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 3
+        Prep <span aria-hidden="true">›</span> Lesson 2: npm 101
+      </p>
+
+      <div class="lesson" data-lesson="npm.html">
+        <section class="step" id="start" data-kind="Read" data-title="Start">
+          <h1>npm 101</h1>
+          <p class="lede">
+            npm downloads code that other people wrote, so you can use it in
+            your project. It comes with Node.
+          </p>
+          <p>There are 12 short steps. Click <strong>Next</strong> to begin.</p>
+        </section>
+
+        <section
+          class="step"
+          id="what-it-is"
+          data-kind="Read"
+          data-title="What it is"
+        >
+          <h2>What it is</h2>
+          <p>npm is two things:</p>
+          <ul>
+            <li>
+              A <strong>website</strong>, npmjs.com, where people share packages
+            </li>
+            <li>
+              A <strong>command</strong>, <code>npm</code>, that installs them
+            </li>
+          </ul>
+          <p>
+            A <strong>package</strong> is code someone shared so others can use
+            it. React is a package.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="commands-you-will-use"
+          data-kind="Read"
+          data-title="Commands you will use"
+        >
+          <h2>Commands you will use</h2>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm init -y</code></td>
+                  <td>Starts a project by making <code>package.json</code></td>
+                </tr>
+                <tr>
+                  <td><code>npm install cowsay</code></td>
+                  <td>Adds one package</td>
+                </tr>
+                <tr>
+                  <td><code>npm install</code></td>
+                  <td>
+                    Installs everything listed in <code>package.json</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm start</code></td>
+                  <td>Runs the project's start script</td>
+                </tr>
+                <tr>
+                  <td><code>npm run dev</code></td>
+                  <td>
+                    Runs the script named <code>dev</code>. You will use it with
+                    React.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="files-npm-makes"
+          data-kind="Read"
+          data-title="Files npm makes"
+        >
+          <h2>Files npm makes</h2>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>What it is</th>
+                  <th>On GitHub?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>package.json</code></td>
+                  <td>The project's name, scripts and package list</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td><code>package-lock.json</code></td>
+                  <td>The exact version of every package</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td><code>node_modules</code></td>
+                  <td>The downloaded code</td>
+                  <td>No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Add <code>node_modules</code> to <code>.gitignore</code>. Anyone can
+            get it back with <code>npm install</code>.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="try-it-a-talking-cow"
+          data-kind="Practice"
+          data-title="Try it: a talking cow"
+        >
+          <h2>Try it: a talking cow</h2>
+          <p>
+            Do <a href="node.html">Node 101</a> first so you know Node works.
+          </p>
+          <ol>
+            <li>
+              Make a new folder named <code>npm-practice</code> and open it in
+              VS Code.
+            </li>
+            <li>Open the terminal and run these one at a time:</li>
+          </ol>
+          <div class="code">
+            <pre>
+npm init -y
+npm install cowsay</pre
+            >
+          </div>
+          <ol start="3">
+            <li>
+              Make a file named <code>index.js</code>. Type this and save:
+            </li>
+          </ol>
+          <div class="code">
+            <pre>
+const cowsay = require("cowsay");
+
+console.log(cowsay.say({ text: "Hello, Level 3!" }));</pre
+            >
+          </div>
+          <ol start="4">
+            <li>Run it:</li>
+          </ol>
+          <div class="code"><pre>node index.js</pre></div>
+          <p><strong>Check:</strong> a cow says your message.</p>
+          <ol start="5">
+            <li>
+              Open <code>package.json</code> and find <code>cowsay</code> under
+              <code>dependencies</code>.
+            </li>
+          </ol>
+        </section>
+
+        <section
+          class="step"
+          id="put-the-commands-in-order"
+          data-kind="Puzzle"
+          data-title="Put the commands in order"
+        >
+          <h2>Put the commands in order</h2>
+          <p>
+            Make a new folder, go into it, start the project, and then add a
+            package.
+          </p>
+          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+          <ol class="puzzle">
+            <li><code>mkdir npm-practice</code></li>
+            <li><code>cd npm-practice</code></li>
+            <li><code>npm init -y</code></li>
+            <li><code>npm install cowsay</code></li>
+          </ol>
+        </section>
+
+        <section
+          class="step"
+          id="scripts"
+          data-kind="Read"
+          data-title="Scripts"
+        >
+          <h2>Scripts</h2>
+          <p>
+            A script is a nickname for a command. In <code>package.json</code>,
+            replace the whole <code>"scripts"</code> part with this:
+          </p>
+          <div class="code">
+            <pre>
+"scripts": {
+  "start": "node index.js"
+},</pre
+            >
+          </div>
+          <p>Save. Now <code>npm start</code> runs your file.</p>
+        </section>
+
+        <section
+          class="step"
+          id="fix-the-error"
+          data-kind="Quiz"
+          data-title="Fix the error"
+        >
+          <h2>Fix the error</h2>
+
+          <p>
+            You run <code>npm start</code> and see
+            <code>Missing script: "start"</code>. What fixes it?
+          </p>
+          <div class="quiz" data-answer="2">
+            <button type="button" class="choice">Install Node again.</button>
+            <button type="button" class="choice">
+              Delete <code>node_modules</code>.
+            </button>
+            <button type="button" class="choice">
+              Add a <code>start</code> script to <code>package.json</code>.
+            </button>
+            <p class="result" role="status"></p>
+            <p class="why" hidden>
+              npm looks in <code>package.json</code> for a script named
+              <code>start</code>. It did not find one.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="before-you-install-a-package"
+          data-kind="Read"
+          data-title="Before you install a package"
+        >
+          <h2>Before you install a package</h2>
+          <ul>
+            <li>
+              Check the spelling. Fake packages use names that look almost
+              right.
+            </li>
+            <li>
+              Look at its npm page. Is it used a lot? Was it updated lately?
+            </li>
+            <li>Ask if you really need it.</li>
+          </ul>
+        </section>
+
+        <section
+          class="step"
+          id="check-yourself"
+          data-kind="Review"
+          data-title="Check yourself"
+        >
+          <h2>Check yourself</h2>
+          <p>Say your answer out loud first. Then open it.</p>
+          <details>
+            <summary>What is a package?</summary>
+            <p>
+              Code someone shared so other people can use it in their projects.
+            </p>
+          </details>
+          <details>
+            <summary>
+              You clone a project and it has no <code>node_modules</code>. What
+              do you run?
+            </summary>
+            <p><code>npm install</code></p>
+          </details>
+          <details>
+            <summary>
+              Why does <code>node_modules</code> stay off GitHub?
+            </summary>
+            <p>It is huge, and <code>npm install</code> can make it again.</p>
+          </details>
+        </section>
+
+        <section
+          class="step"
+          id="common-mix-ups"
+          data-kind="Read"
+          data-title="Common mix-ups"
+        >
+          <h2>Common mix-ups</h2>
+          <div class="pit-grid">
+            <div class="pit">
+              <p class="bad">Cannot find module 'cowsay'</p>
+              <p class="fix">
+                The package is not installed in this folder. Check your folder,
+                then run <code>npm install cowsay</code>.
+              </p>
+            </div>
+            <div class="pit">
+              <p class="bad">Could not read package.json</p>
+              <p class="fix">
+                You are in the wrong folder, or you skipped
+                <code>npm init -y</code>.
+              </p>
+            </div>
+            <div class="pit">
+              <p class="bad">npm and Node are the same thing</p>
+              <p class="fix">Node runs your code. npm installs packages.</p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="step"
+          id="videos-and-links"
+          data-kind="Read"
+          data-title="Videos and links"
+        >
+          <h2>Videos and links</h2>
+          <h3>Videos</h3>
+          <div class="links">
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=P3aKRdUyr0s"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">What is NPM, and why do we need it?</span
+                ><span class="lk-host">Coder Coder · 14 min</span></span
+              >
+              <p class="lk-desc">Start here. Made for beginners.</p></a
+            >
+            <a
+              class="lk"
+              href="https://www.youtube.com/watch?v=oGO_-DWTmKA"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">NPM Tutorial for Beginners</span
+                ><span class="lk-host">Dave Gray · 23 min</span></span
+              >
+              <p class="lk-desc">Follow along and install packages</p></a
+            >
+          </div>
+          <h3>Read more</h3>
+          <div class="links">
+            <a
+              class="lk"
+              href="https://docs.npmjs.com/about-npm"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">About npm</span
+                ><span class="lk-host">docs.npmjs.com</span></span
+              >
+              <p class="lk-desc">The official first page</p></a
+            >
+            <a
+              class="lk"
+              href="https://www.npmjs.com/"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">npm</span
+                ><span class="lk-host">npmjs.com</span></span
+              >
+              <p class="lk-desc">
+                Search for packages. Look up cowsay and react.
+              </p></a
+            >
+            <a
+              class="lk"
+              href="https://docs.npmjs.com/cli/configuring-npm/package-json"
+              target="_blank"
+              rel="noopener"
+              ><span class="lk-top"
+                ><span class="lk-name">package.json</span
+                ><span class="lk-host">docs.npmjs.com</span></span
+              >
+              <p class="lk-desc">
+                Every field explained. Use it to look things up.
+              </p></a
+            >
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>Not graded. Use whatever helps.</span
+        ><span>Stuck? Ask in our Slack channel.</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -8,7 +8,6 @@ Optional practice for CodeX students during the 3-week break between Level 2 and
 | --- | --- |
 | [level-3-prep/](level-3-prep/) | **Prometheus**, the break course site for students |
 | [break-message.md](break-message.md) | Slack message that introduces the break plan |
-| [slack-question-a-day.md](slack-question-a-day.md) | 15 Slack questions with answers, one for each weekday |
 
 ## Prometheus
 

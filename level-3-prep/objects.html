@@ -1,398 +1,270 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Objects and arrays | Prometheus</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="topbar">
-        <a class="brand" href="index.html"
-          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
-          <span
-            >Prometheus<span class="tagline"
-              >The Titan who brought people fire. Keep yours lit.</span
-            ></span
-          ></a
-        >
-        <nav class="topnav" aria-label="Site">
-          <a href="index.html">Home</a><a href="projects.html">Projects</a
-          ><a href="words.html">Words</a>
-        </nav>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects and arrays | Prometheus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Prometheus<span class="tagline">The Titan who brought people fire. Keep yours lit.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="words.html">Words</a></nav>
+  </header>
 
-      <p class="crumbs">
-        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2
-        Review <span aria-hidden="true">›</span> Lesson 2: Objects and arrays
-      </p>
+  <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2 Review <span aria-hidden="true">›</span> Lesson 2: Objects and arrays</p>
 
-      <div class="lesson" data-lesson="objects.html">
-        <section class="step" id="start">
-          <h1>Objects and arrays</h1>
-          <p class="lede">
-            Work with lists of data, like the ones an API sends you.
-          </p>
-          <p>There are 7 short steps. Click <strong>Next</strong> to begin.</p>
-        </section>
+  <div class="lesson" data-lesson="objects.html">
 
-        <section class="step" id="describe-an-item">
-          <h2>Describe an item</h2>
-          <p>Use the object's properties to make a sentence.</p>
-          <ul>
-            <li>
-              <code>describe({ name: "Soup", price: 5 })</code> should give back
-              <code>"Soup costs $5"</code>
-            </li>
-            <li>
-              <code>describe({ name: "Salad", price: 8 })</code> should give
-              back <code>"Salad costs $8"</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "describe({ name: \"Soup\", price: 5 })", "show": "\"Soup costs $5\"", "want": "Soup costs $5"}, {"call": "describe({ name: \"Salad\", price: 8 })", "show": "\"Salad costs $8\"", "want": "Salad costs $8"}]'
-            data-setup="
-"
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-function describe(item) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              Get the name with <code>item.name</code>. In a template literal,
-              write <code>$${item.price}</code>. The first <code>$</code> is the
-              dollar sign.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-function describe(item) {
-  return `${item.name} costs $${item.price}`;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
+    <section class="step" id="start">
+      <h1>Objects and arrays</h1>
+      <p class="lede">Work with lists of data, like the ones an API sends you.</p>
+      <p>There are 7 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
 
-        <section class="step" id="find-one-book">
-          <h2>Find one book</h2>
-          <p>Here is the list of books:</p>
-          <div class="code">
-            <pre>
-const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];</pre
-            >
-          </div>
-          <p>
-            Give back the title of the book with this id. Use <code>find</code>.
-          </p>
-          <ul>
-            <li>
-              <code>getTitle(books, 2)</code> should give back
-              <code>"Wonder"</code>
-            </li>
-            <li>
-              <code>getTitle(books, 3)</code> should give back
-              <code>"Hatchet"</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "getTitle(books, 2)", "show": "\"Wonder\"", "want": "Wonder"}, {"call": "getTitle(books, 3)", "show": "\"Hatchet\"", "want": "Hatchet"}]'
-            data-setup='const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];
-'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-function getTitle(books, id) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              <code>find</code> gives you the first book where your test is
-              true. Save that book in a variable. Then return its title.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-function getTitle(books, id) {
-  const book = books.find((book) =&gt; book.id === id);
-  return book.title;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
+    <section class="step" id="describe-an-item">
+      <h2>Describe an item</h2>
+      <p>An object keeps facts about one thing. Use a dot to get one fact out.</p>
+      <div class="code"><pre>const pet = { name: "Milo", age: 3 };
 
-        <section class="step" id="count-what-is-left">
-          <h2>Count what is left</h2>
-          <p>Here is the list of books:</p>
-          <div class="code">
-            <pre>
-const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];</pre
-            >
-          </div>
-          <p>Give back how many books are not done yet.</p>
-          <ul>
-            <li>
-              <code>countLeft(books)</code> should give back <code>2</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "countLeft(books)", "show": "2", "want": 2}]'
-            data-setup='const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];
-'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-function countLeft(books) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              Use <code>filter</code> to keep the books where
-              <code>!book.done</code>. The <code>!</code> means "not". Then use
-              <code>.length</code>.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-function countLeft(books) {
-  const left = books.filter((book) =&gt; !book.done);
-  return left.length;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
+const sentence = `${pet.name} is ${pet.age}`;
+// sentence is "Milo is 3"</pre></div>
+      <p><strong>Your turn:</strong> <code>item</code> is an object with a <code>name</code> and a <code>price</code>. Return a sentence that says what it costs. Add one line.</p>
+      <ul>
+        <li><code>describe({ name: "Soup", price: 5 })</code> should give back <code>"Soup costs $5"</code></li>
+        <li><code>describe({ name: "Salad", price: 8 })</code> should give back <code>"Salad costs $8"</code></li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;:&quot;describe({ name: \&quot;Soup\&quot;, price: 5 })&quot;,&quot;show&quot;:&quot;\&quot;Soup costs $5\&quot;&quot;,&quot;want&quot;:&quot;Soup costs $5&quot;},{&quot;call&quot;:&quot;describe({ name: \&quot;Salad\&quot;, price: 8 })&quot;,&quot;show&quot;:&quot;\&quot;Salad costs $8\&quot;&quot;,&quot;want&quot;:&quot;Salad costs $8&quot;}]" data-setup="">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">function describe(item) {
+  // return a sentence with the name and the price
 
-        <section class="step" id="add-up-the-pages">
-          <h2>Add up the pages</h2>
-          <p>Here is the list of books:</p>
-          <div class="code">
-            <pre>
-const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];</pre
-            >
-          </div>
-          <p>
-            Give back all the pages added together. Use <code>reduce</code> or a
-            loop.
-          </p>
-          <ul>
-            <li>
-              <code>totalPages(books)</code> should give back <code>743</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "totalPages(books)", "show": "743", "want": 743}]'
-            data-setup='const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];
-'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-function totalPages(books) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              With <code>reduce</code>, start the total at 0. For each book,
-              return <code>total + book.pages</code>.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-function totalPages(books) {
-  return books.reduce((total, book) =&gt; total + book.pages, 0);
-}</pre
-              >
-            </div>
-          </details>
-        </section>
-
-        <section class="step" id="use-filter-and-map-together">
-          <h2>Use filter and map together</h2>
-          <p>Here is the list of books:</p>
-          <div class="code">
-            <pre>
-const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];</pre
-            >
-          </div>
-          <p>Give back only the titles of the books that are not done.</p>
-          <ul>
-            <li>
-              <code>titlesLeft(books)</code> should give back
-              <code>["Wonder", "Hatchet"]</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "titlesLeft(books)", "show": "[\"Wonder\", \"Hatchet\"]", "want": ["Wonder", "Hatchet"]}]'
-            data-setup='const books = [
-  { id: 1, title: "Holes", pages: 233, done: true },
-  { id: 2, title: "Wonder", pages: 315, done: false },
-  { id: 3, title: "Hatchet", pages: 195, done: false },
-];
-'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-function titlesLeft(books) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              Do it in two steps. First, use <code>filter</code> to pick the
-              books. Then use <code>map</code> to get the titles.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-function titlesLeft(books) {
-  const left = books.filter((book) =&gt; !book.done);
-  return left.map((book) =&gt; book.title);
-}</pre
-              >
-            </div>
-          </details>
-        </section>
-
-        <section class="step" id="pick-the-right-one">
-          <h2>Pick the right one</h2>
-          <p>
-            You have 20 songs. You want a new list with only the rock songs.
-            What do you use?
-          </p>
-          <div class="quiz" data-answer="1">
-            <button type="button" class="choice"><code>map</code></button>
-            <button type="button" class="choice"><code>filter</code></button>
-            <button type="button" class="choice"><code>find</code></button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              <code>filter</code> keeps every item that passes the test.
-              <code>map</code> changes every item, and <code>find</code> gives
-              back only one.
-            </p>
-          </div>
-        </section>
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
       </div>
+      <details><summary>Give me a hint</summary><p>Use <code>${item.name}</code> for the name. For the price, write <code>$${item.price}</code>. The first <code>$</code> is the dollar sign.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>function describe(item) {
+  return `${item.name} costs $${item.price}`;
+}</pre></div></details>
+    </section>
 
-      <footer>
-        <span>Not graded. Use whatever helps.</span
-        ><span>Stuck? Ask in our Slack channel.</span>
-      </footer>
-    </div>
-    <script src="app.js"></script>
-  </body>
+    <section class="step" id="find-one-book">
+      <h2>Find one book</h2>
+      <p><code>find</code> may be new to you. It works like <code>filter</code>, but it stops at the <strong>first</strong> match and gives you that <strong>one item</strong>, not a list.</p>
+      <p>This example finds the pet with id 2:</p>
+      <div class="code"><pre>const pets = [
+  { id: 1, name: "Milo" },
+  { id: 2, name: "Luna" },
+];
+
+const foundPet = pets.find(function (pet) {
+  return pet.id === 2;
+});
+// foundPet is { id: 2, name: "Luna" }
+// foundPet.name is "Luna"</pre></div>
+      <p>Now here is a list of books:</p>
+      <div class="code"><pre>const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre></div>
+      <p><strong>Your turn:</strong> find the book whose id matches <code>idToFind</code>. The last line already returns its title. Add one line inside <code>find</code>.</p>
+      <ul>
+        <li><code>getTitle(books, 2)</code> should give back <code>"Wonder"</code></li>
+        <li><code>getTitle(books, 3)</code> should give back <code>"Hatchet"</code></li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;:&quot;getTitle(books, 2)&quot;,&quot;show&quot;:&quot;\&quot;Wonder\&quot;&quot;,&quot;want&quot;:&quot;Wonder&quot;},{&quot;call&quot;:&quot;getTitle(books, 3)&quot;,&quot;show&quot;:&quot;\&quot;Hatchet\&quot;&quot;,&quot;want&quot;:&quot;Hatchet&quot;}]" data-setup="const books = [
+  { id: 1, title: &quot;Holes&quot;, pages: 233, done: true },
+  { id: 2, title: &quot;Wonder&quot;, pages: 315, done: false },
+  { id: 3, title: &quot;Hatchet&quot;, pages: 195, done: false },
+];">
+        <label>Type your code here:
+          <textarea class="editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">function getTitle(books, idToFind) {
+  const foundBook = books.find(function (book) {
+    // return a test: is this book's id the same as idToFind?
+
+  });
+  return foundBook.title;
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details><summary>Give me a hint</summary><p>In the example, the line was <code>return pet.id === 2;</code>. Change <code>pet</code> to <code>book</code>, and change <code>2</code> to <code>idToFind</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>function getTitle(books, idToFind) {
+  const foundBook = books.find(function (book) {
+    return book.id === idToFind;
+  });
+  return foundBook.title;
+}</pre></div></details>
+    </section>
+
+    <section class="step" id="count-what-is-left">
+      <h2>Count what is left</h2>
+      <p>Here is the list of books:</p>
+      <div class="code"><pre>const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre></div>
+      <p><code>done: true</code> means you finished the book. <code>done: false</code> means you still have to read it.</p>
+      <p>To count some of the items, use <code>filter</code> to keep the ones you want. Then <code>.length</code> tells you how many there are.</p>
+      <div class="code"><pre>const pets = [
+  { name: "Milo", fed: true },
+  { name: "Luna", fed: false },
+];
+
+const hungry = pets.filter(function (pet) {
+  return pet.fed === false;
+});
+// hungry.length is 1</pre></div>
+      <p><strong>Your turn:</strong> count the books that are <strong>not</strong> done. The last line already returns the count. Add one line inside <code>filter</code>.</p>
+      <ul>
+        <li><code>countLeft(books)</code> should give back <code>2</code>, for Wonder and Hatchet</li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;:&quot;countLeft(books)&quot;,&quot;show&quot;:&quot;2&quot;,&quot;want&quot;:2}]" data-setup="const books = [
+  { id: 1, title: &quot;Holes&quot;, pages: 233, done: true },
+  { id: 2, title: &quot;Wonder&quot;, pages: 315, done: false },
+  { id: 3, title: &quot;Hatchet&quot;, pages: 195, done: false },
+];">
+        <label>Type your code here:
+          <textarea class="editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">function countLeft(books) {
+  const left = books.filter(function (book) {
+    // return a test: is this book not done?
+
+  });
+  return left.length;
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details><summary>Give me a hint</summary><p>In the example, the line was <code>return pet.fed === false;</code>. This time, check <code>book.done</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>function countLeft(books) {
+  const left = books.filter(function (book) {
+    return book.done === false;
+  });
+  return left.length;
+}</pre></div></details>
+    </section>
+
+    <section class="step" id="add-up-the-pages">
+      <h2>Add up the pages</h2>
+      <p>Here is the list of books:</p>
+      <div class="code"><pre>const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre></div>
+      <p><code>reduce</code> turns a list into one total. It goes through the list one item at a time. Each time, you return the total so far plus the next number.</p>
+      <div class="code"><pre>const pets = [
+  { name: "Milo", age: 3 },
+  { name: "Luna", age: 5 },
+];
+
+const totalAge = pets.reduce(function (total, pet) {
+  return total + pet.age;
+}, 0);
+// totalAge is 8</pre></div>
+      <p>The <code>0</code> at the end is where the total starts. First it is 0 + 3, then 3 + 5.</p>
+      <p><strong>Your turn:</strong> add up the pages of all the books. Add one line.</p>
+      <ul>
+        <li><code>totalPages(books)</code> should give back <code>743</code>, because 233 + 315 + 195 = 743</li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;:&quot;totalPages(books)&quot;,&quot;show&quot;:&quot;743&quot;,&quot;want&quot;:743}]" data-setup="const books = [
+  { id: 1, title: &quot;Holes&quot;, pages: 233, done: true },
+  { id: 2, title: &quot;Wonder&quot;, pages: 315, done: false },
+  { id: 3, title: &quot;Hatchet&quot;, pages: 195, done: false },
+];">
+        <label>Type your code here:
+          <textarea class="editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">function totalPages(books) {
+  return books.reduce(function (total, book) {
+    // return the total so far plus this book's pages
+
+  }, 0);
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details><summary>Give me a hint</summary><p>In the example, the line was <code>return total + pet.age;</code>. This time, add <code>book.pages</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>function totalPages(books) {
+  return books.reduce(function (total, book) {
+    return total + book.pages;
+  }, 0);
+}</pre></div></details>
+    </section>
+
+    <section class="step" id="use-filter-and-map-together">
+      <h2>Use filter and map together</h2>
+      <p>Here is the list of books:</p>
+      <div class="code"><pre>const books = [
+  { id: 1, title: "Holes", pages: 233, done: true },
+  { id: 2, title: "Wonder", pages: 315, done: false },
+  { id: 3, title: "Hatchet", pages: 195, done: false },
+];</pre></div>
+      <p>You want the titles of the books that are not done. That takes two small jobs:</p>
+      <ol>
+        <li><code>filter</code> keeps the books that are not done.</li>
+        <li><code>map</code> gets the title of each book you kept.</li>
+      </ol>
+      <p>You have done both of these before. <strong>Your turn:</strong> add one line inside <code>filter</code> and one line inside <code>map</code>.</p>
+      <ul>
+        <li><code>titlesLeft(books)</code> should give back <code>["Wonder", "Hatchet"]</code></li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;:&quot;titlesLeft(books)&quot;,&quot;show&quot;:&quot;[\&quot;Wonder\&quot;, \&quot;Hatchet\&quot;]&quot;,&quot;want&quot;:[&quot;Wonder&quot;,&quot;Hatchet&quot;]}]" data-setup="const books = [
+  { id: 1, title: &quot;Holes&quot;, pages: 233, done: true },
+  { id: 2, title: &quot;Wonder&quot;, pages: 315, done: false },
+  { id: 3, title: &quot;Hatchet&quot;, pages: 195, done: false },
+];">
+        <label>Type your code here:
+          <textarea class="editor" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off">function titlesLeft(books) {
+  const left = books.filter(function (book) {
+    // 1. return a test: is this book not done?
+
+  });
+
+  return left.map(function (book) {
+    // 2. return this book's title
+
+  });
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details><summary>Give me a hint</summary><p>The first line is the same one you wrote in "Count what is left". The second line returns <code>book.title</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>function titlesLeft(books) {
+  const left = books.filter(function (book) {
+    return book.done === false;
+  });
+
+  return left.map(function (book) {
+    return book.title;
+  });
+}</pre></div></details>
+    </section>
+
+    <section class="step" id="pick-the-right-one">
+      <h2>Pick the right one</h2>
+      <p>You have 20 songs. You want a new list with only the rock songs. What do you use?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice"><code>map</code></button>
+        <button type="button" class="choice"><code>filter</code></button>
+        <button type="button" class="choice"><code>find</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>filter</code> keeps every item that passes the test. <code>map</code> changes every item, and <code>find</code> gives back only one.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Not graded. Use whatever helps.</span><span>Stuck? Ask in our Slack channel.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
 </html>

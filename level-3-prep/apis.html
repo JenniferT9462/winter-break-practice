@@ -1,329 +1,203 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>APIs and saved data | Prometheus</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="topbar">
-        <a class="brand" href="index.html"
-          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
-          <span
-            >Prometheus<span class="tagline"
-              >The Titan who brought people fire. Keep yours lit.</span
-            ></span
-          ></a
-        >
-        <nav class="topnav" aria-label="Site">
-          <a href="index.html">Home</a><a href="projects.html">Projects</a
-          ><a href="words.html">Words</a>
-        </nav>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIs and saved data | Prometheus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Prometheus<span class="tagline">The Titan who brought people fire. Keep yours lit.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="words.html">Words</a></nav>
+  </header>
 
-      <p class="crumbs">
-        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2
-        Review <span aria-hidden="true">›</span> Lesson 5: APIs and saved data
-      </p>
+  <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2 Review <span aria-hidden="true">›</span> Lesson 5: APIs and saved data</p>
 
-      <div class="lesson" data-lesson="apis.html">
-        <section class="step" id="start">
-          <h1>APIs and saved data</h1>
-          <p class="lede">
-            Get data from an API, read it, and save things in the browser.
-          </p>
-          <p>There are 8 short steps. Click <strong>Next</strong> to begin.</p>
-        </section>
+  <div class="lesson" data-lesson="apis.html">
 
-        <section class="step" id="what-does-404-mean">
-          <h2>What does 404 mean?</h2>
-          <p>
-            You ask an API for a pet and get back the status 404. What happened?
-          </p>
-          <div class="quiz" data-answer="1">
-            <button type="button" class="choice">It worked.</button>
-            <button type="button" class="choice">
-              It could not find what you asked for.
-            </button>
-            <button type="button" class="choice">
-              You sent too many requests.
-            </button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              404 means "not found". 200 means it worked, and 429 means too many
-              requests.
-            </p>
-          </div>
-        </section>
+    <section class="step" id="start">
+      <h1>APIs and saved data</h1>
+      <p class="lede">Get data from an API, read it, and save things in the browser.</p>
+      <p>There are 8 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
 
-        <section class="step" id="read-the-data">
-          <h2>Read the data</h2>
-          <p>Here is the data:</p>
-          <div class="code">
-            <pre>
-const weather = {
+    <section class="step" id="what-does-404-mean">
+      <h2>What does 404 mean?</h2>
+      <p>Every time you ask an API for something, it sends back a <strong>status</strong> number. The number tells you how it went.</p>
+      <p>You ask an API for a pet and get back the status 404. What happened?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">It worked.</button>
+        <button type="button" class="choice">It could not find what you asked for.</button>
+        <button type="button" class="choice">You sent too many requests.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>404 means "not found". 200 means it worked, and 429 means too many requests.</p>
+      </div>
+    </section>
+
+    <section class="step" id="read-the-data">
+      <h2>Read the data</h2>
+      <p>Data from an API often has an object inside another object. Use one dot for each level you go in.</p>
+      <p>In this example, the owner's name is inside <code>owner</code>:</p>
+      <div class="code"><pre>const pet = {
+  name: "Milo",
+  owner: { name: "Ana", city: "Austin" },
+};
+
+// pet.owner.name is "Ana"</pre></div>
+      <p>Now here is some weather data from an API:</p>
+      <div class="code"><pre>const weather = {
   city: "Dallas",
   current: { temperature: 72, wind: 5 },
-};</pre
-            >
-          </div>
-          <p>An API sent back this object. Give back the temperature.</p>
-          <ul>
-            <li>
-              <code>getTemperature(weather)</code> should give back
-              <code>72</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "getTemperature(weather)", "show": "72", "want": 72}]'
-            data-setup='const weather = {
-  city: "Dallas",
+};</pre></div>
+      <p><strong>Your turn:</strong> return the temperature. Add one line.</p>
+      <ul>
+        <li><code>getTemperature(weather)</code> should give back <code>72</code></li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;getTemperature(weather)&quot;, &quot;show&quot;: &quot;72&quot;, &quot;want&quot;: 72}]" data-setup="const weather = {
+  city: &quot;Dallas&quot;,
   current: { temperature: 72, wind: 5 },
 };
-'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-function getTemperature(weather) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              The temperature is inside <code>current</code>, so you need two
-              dots.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-function getTemperature(weather) {
-  return weather.current.temperature;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
+">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">function getTemperature(weather) {
+  // return the temperature, which is inside current
 
-        <section class="step" id="put-the-fetch-in-order">
-          <h2>Put the fetch in order</h2>
-          <p>Get data from an API and log it.</p>
-          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
-          <ol class="puzzle">
-            <li><code>async function loadPet(url) {</code></li>
-            <li><code> const response = await fetch(url);</code></li>
-            <li><code> const pet = await response.json();</code></li>
-            <li><code> console.log(pet.name);</code></li>
-            <li><code>}</code></li>
-          </ol>
-        </section>
-
-        <section class="step" id="fetch-a-pet">
-          <h2>Fetch a pet</h2>
-          <p>
-            This page has a pretend API, so it works every time. It sends back
-            <code>{ name: "Milo", age: 3 }</code>.
-          </p>
-          <p>Use <code>fetch</code> to get the pet. Give back its name.</p>
-          <ul>
-            <li>
-              <code>getPetName("https://example.com/pet")</code> should give
-              back <code>"Milo"</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "getPetName(\"https://example.com/pet\")", "show": "\"Milo\"", "want": "Milo"}]'
-            data-setup='
-const fetch = async (url) =&gt; {
-  const ok = String(url).endsWith("/pet");
-  return { ok, status: ok ? 200 : 404, json: async () =&gt; (ok ? { name: "Milo", age: 3 } : {}) };
-};'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-async function getPetName(url) {
-  // write your code here
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              You need <code>await</code> two times: one for
-              <code>fetch(url)</code>, and one for <code>response.json()</code>.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-async function getPetName(url) {
-  const response = await fetch(url);
-  const pet = await response.json();
-  return pet.name;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
-
-        <section class="step" id="handle-a-problem">
-          <h2>Handle a problem</h2>
-          <p>
-            This uses the same pretend API. A wrong address sends back a 404.
-          </p>
-          <p>
-            Now check if it worked. If it did not, give back
-            <code>"Pet not found"</code>.
-          </p>
-          <ul>
-            <li>
-              <code>getPetName("https://example.com/pet")</code> should give
-              back <code>"Milo"</code>
-            </li>
-            <li>
-              <code>getPetName("https://example.com/oops")</code> should give
-              back <code>"Pet not found"</code>
-            </li>
-          </ul>
-          <div
-            class="try"
-            data-tests='[{"call": "getPetName(\"https://example.com/pet\")", "show": "\"Milo\"", "want": "Milo"}, {"call": "getPetName(\"https://example.com/oops\")", "show": "\"Pet not found\"", "want": "Pet not found"}]'
-            data-setup='
-const fetch = async (url) =&gt; {
-  const ok = String(url).endsWith("/pet");
-  return { ok, status: ok ? 200 : 404, json: async () =&gt; (ok ? { name: "Milo", age: 3 } : {}) };
-};'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="11"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-async function getPetName(url) {
-  const response = await fetch(url);
-  // write your code here
-
-  const pet = await response.json();
-  return pet.name;
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Check my code</button>
-            <p class="result" role="status"></p>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              <code>response.ok</code> is true when it worked. Use
-              <code>if (!response.ok)</code> and return the message inside.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-                async function getPetName(url) {
-                   const response = await fetch(url);
-                   if (!response.ok) {
-                    return "Pet not found";
-                   }
-                  const pet = await response.json();
-                  return pet.name;
-            }</pre
-              >
-            </div>
-          </details>
-        </section>
-
-        <section class="step" id="save-a-list">
-          <h2>Save a list</h2>
-          <div class="code"><pre>const colors = ["red", "blue"];</pre></div>
-          <p>
-            You want to save an array in <code>localStorage</code>. Which line
-            works?
-          </p>
-          <div class="quiz" data-answer="1">
-            <button type="button" class="choice">
-              <code>localStorage.setItem("colors", colors)</code>
-            </button>
-            <button type="button" class="choice">
-              <code
-                >localStorage.setItem("colors", JSON.stringify(colors))</code
-              >
-            </button>
-            <button type="button" class="choice">
-              <code>localStorage.getItem("colors")</code>
-            </button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              <code>localStorage</code> only saves text.
-              <code>JSON.stringify</code> turns the array into text. Use
-              <code>JSON.parse</code> to turn it back.
-            </p>
-          </div>
-        </section>
-
-        <section class="step" id="keep-a-key-safe">
-          <h2>Keep a key safe</h2>
-          <p>Your app uses a secret API key. Where should the key go?</p>
-          <div class="quiz" data-answer="2">
-            <button type="button" class="choice">
-              In <code>script.js</code>
-            </button>
-            <button type="button" class="choice">In the README</button>
-            <button type="button" class="choice">
-              On a server, like the proxy you made
-            </button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              Anyone can read the files in your page or your public repo. The
-              key stays on the server, and your page asks the server.
-            </p>
-          </div>
-        </section>
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
       </div>
+      <details><summary>Give me a hint</summary><p>Start with <code>return weather</code>. Add a dot and <code>current</code>. Then add another dot and <code>temperature</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>function getTemperature(weather) {
+  return weather.current.temperature;
+}</pre></div></details>
+    </section>
 
-      <footer>
-        <span>Not graded. Use whatever helps.</span
-        ><span>Stuck? Ask in our Slack channel.</span>
-      </footer>
-    </div>
-    <script src="app.js"></script>
-  </body>
+    <section class="step" id="put-the-fetch-in-order">
+      <h2>Put the fetch in order</h2>
+      <p>Make a function that gets a pet from an API and logs its name.</p>
+      <ul><li><code>fetch</code> asks the API and gives you a <strong>response</strong>.</li><li><code>response.json()</code> turns that response into data you can use.</li><li><code>await</code> means "wait for this to finish before you go on".</li></ul>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>async function loadPet(url) {</code></li>
+        <li><code>  const response = await fetch(url);</code></li>
+        <li><code>  const pet = await response.json();</code></li>
+        <li><code>  console.log(pet.name);</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="fetch-a-pet">
+      <h2>Fetch a pet</h2>
+      <p>Here is an example that gets a city's weather:</p>
+      <div class="code"><pre>async function getCity(url) {
+  const response = await fetch(url);
+  const weather = await response.json();
+  return weather.city;
+}</pre></div>
+      <p><strong>Your turn:</strong> get a pet and return its name. The <code>fetch</code> line is done for you. Add two lines.</p>
+      <p>This page has a pretend API, so it works every time. It sends back <code>{ name: "Milo", age: 3 }</code>.</p>
+      <ul>
+        <li><code>getPetName("https://example.com/pet")</code> should give back <code>"Milo"</code></li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;getPetName(\&quot;https://example.com/pet\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;Milo\&quot;&quot;, &quot;want&quot;: &quot;Milo&quot;}]" data-setup="
+const fetch = async (url) =&gt; {
+  const ok = String(url).endsWith(&quot;/pet&quot;);
+  return { ok, status: ok ? 200 : 404, json: async () =&gt; (ok ? { name: &quot;Milo&quot;, age: 3 } : {}) };
+};">
+        <label>Type your code here:
+          <textarea class="editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">async function getPetName(url) {
+  const response = await fetch(url);
+  // 1. turn the response into data and save it in a variable named pet
+
+  // 2. return the pet's name
+
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details><summary>Give me a hint</summary><p>The first line is like <code>const weather = await response.json();</code>, but name it <code>pet</code>. The second line returns <code>pet.name</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>async function getPetName(url) {
+  const response = await fetch(url);
+  const pet = await response.json();
+  return pet.name;
+}</pre></div></details>
+    </section>
+
+    <section class="step" id="handle-a-problem">
+      <h2>Handle a problem</h2>
+      <p>Sometimes the API can't find what you asked for and sends back a 404. <code>fetch</code> does not stop when that happens, so you have to check.</p>
+      <p><code>response.ok</code> is <code>true</code> when it worked and <code>false</code> when it did not. The <code>!</code> means "not", so <code>!response.ok</code> means "it did not work".</p>
+      <p><strong>Your turn:</strong> if it did not work, return <code>"Pet not found"</code>. The <code>if</code> is started for you. Add one line inside it.</p>
+      <p>This uses the same pretend API. A wrong address sends back a 404.</p>
+      <ul>
+        <li><code>getPetName("https://example.com/pet")</code> should give back <code>"Milo"</code></li>
+        <li><code>getPetName("https://example.com/oops")</code> should give back <code>"Pet not found"</code></li>
+      </ul>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;getPetName(\&quot;https://example.com/pet\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;Milo\&quot;&quot;, &quot;want&quot;: &quot;Milo&quot;}, {&quot;call&quot;: &quot;getPetName(\&quot;https://example.com/oops\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;Pet not found\&quot;&quot;, &quot;want&quot;: &quot;Pet not found&quot;}]" data-setup="
+const fetch = async (url) =&gt; {
+  const ok = String(url).endsWith(&quot;/pet&quot;);
+  return { ok, status: ok ? 200 : 404, json: async () =&gt; (ok ? { name: &quot;Milo&quot;, age: 3 } : {}) };
+};">
+        <label>Type your code here:
+          <textarea class="editor" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off">async function getPetName(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    // return the message Pet not found
+
+  }
+  const pet = await response.json();
+  return pet.name;
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details><summary>Give me a hint</summary><p>Use <code>return</code> with the message in quotes. The words have to match exactly: <code>"Pet not found"</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>async function getPetName(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    return "Pet not found";
+  }
+  const pet = await response.json();
+  return pet.name;
+}</pre></div></details>
+    </section>
+
+    <section class="step" id="save-a-list">
+      <h2>Save a list</h2>
+      <div class="code"><pre>const colors = ["red", "blue"];</pre></div>
+      <p>You want to save this array in <code>localStorage</code>, so it is still there after a refresh. <code>localStorage</code> can only hold text, and an array is not text. Which line works?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice"><code>localStorage.setItem("colors", colors)</code></button>
+        <button type="button" class="choice"><code>localStorage.setItem("colors", JSON.stringify(colors))</code></button>
+        <button type="button" class="choice"><code>localStorage.getItem("colors")</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>localStorage</code> only saves text. <code>JSON.stringify</code> turns the array into text. Use <code>JSON.parse</code> to turn it back.</p>
+      </div>
+    </section>
+
+    <section class="step" id="keep-a-key-safe">
+      <h2>Keep a key safe</h2>
+      <p>An <strong>API key</strong> is like a password for your app. If someone else gets it, they can use it and you may have to pay.</p>
+      <p>Your app uses a secret API key. Where should the key go?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">In <code>script.js</code></button>
+        <button type="button" class="choice">In the README</button>
+        <button type="button" class="choice">On a server, like the proxy you made</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Anyone can read the files in your page or your public repo. The key stays on the server, and your page asks the server.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Not graded. Use whatever helps.</span><span>Stuck? Ask in our Slack channel.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
 </html>

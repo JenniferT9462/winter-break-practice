@@ -1,284 +1,139 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HTML and CSS | Prometheus</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="topbar">
-        <a class="brand" href="index.html"
-          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
-          <span
-            >Prometheus<span class="tagline"
-              >The Titan who brought people fire. Keep yours lit.</span
-            ></span
-          ></a
-        >
-        <nav class="topnav" aria-label="Site">
-          <a href="index.html">Home</a><a href="projects.html">Projects</a
-          ><a href="words.html">Words</a>
-        </nav>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML and CSS | Prometheus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Prometheus<span class="tagline">The Titan who brought people fire. Keep yours lit.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="words.html">Words</a></nav>
+  </header>
 
-      <p class="crumbs">
-        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2
-        Review <span aria-hidden="true">›</span> Lesson 4: HTML and CSS
-      </p>
+  <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 2 Review <span aria-hidden="true">›</span> Lesson 4: HTML and CSS</p>
 
-      <div class="lesson" data-lesson="html-css.html">
-        <section class="step" id="start">
-          <h1>HTML and CSS</h1>
-          <p class="lede">
-            Build small pieces of a page and see them right away.
-          </p>
-          <p>There are 7 short steps. Click <strong>Next</strong> to begin.</p>
-        </section>
+  <div class="lesson" data-lesson="html-css.html">
 
-        <section class="step" id="label-a-box">
-          <h2>Label a box</h2>
-          <p>
-            Add a label that says <strong>Email</strong> and connect it to this
-            input.
-          </p>
-          <div
-            class="live"
-            data-live='{"mode": "html", "page": "", "css": "", "checks": [{"test": "document.querySelectorAll(\"label\").length &gt; 0", "say": "Add a &lt;label&gt; element."}, {"test": "document.querySelector(\"#email\") &amp;&amp; document.querySelector(\"#email\").labels.length &gt; 0", "say": "The label is there, but it is not connected. The for on the label should match the id on the input."}, {"test": "/email/i.test(document.querySelector(\"#email\").labels[0].textContent)", "say": "The label should say Email."}]}'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="6"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-&lt;input id="email" type="email"&gt;
-</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Run my code</button>
-            <p class="result" role="status"></p>
-            <p class="preview-label">Your page:</p>
-            <iframe
-              class="preview"
-              title="Your page"
-              sandbox="allow-scripts"
-            ></iframe>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              Use a <code>&lt;label&gt;</code>. Its <code>for</code> has to
-              match the input's <code>id</code>.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-&lt;label for="email"&gt;Email&lt;/label&gt;
-&lt;input id="email" type="email"&gt;</pre
-              >
-            </div>
-          </details>
-        </section>
+    <section class="step" id="start">
+      <h1>HTML and CSS</h1>
+      <p class="lede">Build small pieces of a page and see them right away.</p>
+      <p>There are 7 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
 
-        <section class="step" id="describe-a-picture">
-          <h2>Describe a picture</h2>
-          <p>
-            Add alt text so people who can't see this picture know it is the
-            CodeX logo.
-          </p>
-          <div
-            class="live"
-            data-live='{"mode": "html", "page": "", "css": "", "checks": [{"test": "document.querySelector(\"img\")", "say": "Keep the &lt;img&gt; element on the page."}, {"test": "/codex/i.test(document.querySelector(\"img\").alt)", "say": "Add alt text with the word CodeX in it."}]}'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="6"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-&lt;img src="codex-logo.png" width="120"&gt;
-</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Run my code</button>
-            <p class="result" role="status"></p>
-            <p class="preview-label">Your page:</p>
-            <iframe
-              class="preview"
-              title="Your page"
-              sandbox="allow-scripts"
-            ></iframe>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              Add <code>alt="..."</code> inside the
-              <code>&lt;img&gt;</code> tag.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-&lt;img src="codex-logo.png" width="120" alt="CodeX logo"&gt;</pre
-              >
-            </div>
-          </details>
-        </section>
+    <section class="step" id="label-a-box">
+      <h2>Label a box</h2>
+      <p>A label tells people what to type in a box. To connect them, the label's <code>for</code> has to match the input's <code>id</code>. Here is an example for a phone number:</p>
+      <div class="code"><pre>&lt;label for="phone"&gt;Phone&lt;/label&gt;
+&lt;input id="phone" type="tel"&gt;</pre></div>
+      <p><strong>Your turn:</strong> add a label that says <strong>Email</strong> and connect it to the input below. Add one line above the input.</p>
+      <div class="live" data-live="{&quot;mode&quot;: &quot;html&quot;, &quot;page&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;checks&quot;: [{&quot;test&quot;: &quot;document.querySelectorAll(\&quot;label\&quot;).length &gt; 0&quot;, &quot;say&quot;: &quot;Add a &lt;label&gt; element.&quot;}, {&quot;test&quot;: &quot;document.querySelector(\&quot;#email\&quot;) &amp;&amp; document.querySelector(\&quot;#email\&quot;).labels.length &gt; 0&quot;, &quot;say&quot;: &quot;The label is there, but it is not connected. The for on the label should match the id on the input.&quot;}, {&quot;test&quot;: &quot;/email/i.test(document.querySelector(\&quot;#email\&quot;).labels[0].textContent)&quot;, &quot;say&quot;: &quot;The label should say Email.&quot;}]}">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">&lt;input id="email" type="email"&gt;
+</textarea>
+        </label>
+        <button type="button" class="btn main check">Run my code</button>
+        <p class="result" role="status"></p>
+        <p class="preview-label">Your page:</p>
+        <iframe class="preview" title="Your page" sandbox="allow-scripts"></iframe>
+      </div>
+      <details><summary>Give me a hint</summary><p>Copy the label from the example. The input's <code>id</code> is <code>email</code>, so use <code>for="email"</code>. Change the word to Email.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" type="email"&gt;</pre></div></details>
+    </section>
 
-        <section class="step" id="pick-the-best-tag">
-          <h2>Pick the best tag</h2>
-          <p>Which tag is best for the main menu links at the top of a site?</p>
-          <div class="quiz" data-answer="2">
-            <button type="button" class="choice">
-              <code>&lt;div&gt;</code>
-            </button>
-            <button type="button" class="choice">
-              <code>&lt;section&gt;</code>
-            </button>
-            <button type="button" class="choice">
-              <code>&lt;nav&gt;</code>
-            </button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              <code>&lt;nav&gt;</code> means navigation. Screen readers can jump
-              right to it.
-            </p>
-          </div>
-        </section>
+    <section class="step" id="describe-a-picture">
+      <h2>Describe a picture</h2>
+      <p>Some people can't see pictures, so a screen reader reads the <strong>alt text</strong> out loud. Good alt text says what is in the picture. Here is an example:</p>
+      <div class="code"><pre>&lt;img src="milo.jpg" alt="A brown dog asleep on a couch"&gt;</pre></div>
+      <p><strong>Your turn:</strong> this picture is the CodeX logo. Add alt text inside the tag that says so.</p>
+      <div class="live" data-live="{&quot;mode&quot;: &quot;html&quot;, &quot;page&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;checks&quot;: [{&quot;test&quot;: &quot;document.querySelector(\&quot;img\&quot;)&quot;, &quot;say&quot;: &quot;Keep the &lt;img&gt; element on the page.&quot;}, {&quot;test&quot;: &quot;/codex/i.test(document.querySelector(\&quot;img\&quot;).alt)&quot;, &quot;say&quot;: &quot;Add alt text with the word CodeX in it.&quot;}]}">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">&lt;img src="codex-logo.png" width="120"&gt;
+</textarea>
+        </label>
+        <button type="button" class="btn main check">Run my code</button>
+        <p class="result" role="status"></p>
+        <p class="preview-label">Your page:</p>
+        <iframe class="preview" title="Your page" sandbox="allow-scripts"></iframe>
+      </div>
+      <details><summary>Give me a hint</summary><p>Add <code>alt="..."</code> inside the <code>&lt;img&gt;</code> tag.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>&lt;img src="codex-logo.png" width="120" alt="CodeX logo"&gt;</pre></div></details>
+    </section>
 
-        <section class="step" id="add-space-inside">
-          <h2>Add space inside</h2>
-          <p>This HTML is already on the page:</p>
-          <div class="code">
-            <pre>&lt;div class="box"&gt;Open today&lt;/div&gt;</pre>
-          </div>
-          <p>Give the box 20px of space between its edge and its words.</p>
-          <div
-            class="live"
-            data-live='{"mode": "css", "page": "&lt;div class=\"box\"&gt;Open today&lt;/div&gt;", "css": ".box{background:#e4eef8;border:2px solid #4e89bd;width:200px}", "checks": [{"test": "[\"Top\",\"Right\",\"Bottom\",\"Left\"].every((x) =&gt; getComputedStyle(document.querySelector(\".box\"))[\"margin\" + x] !== \"20px\")", "say": "That added space outside the box. You want the space inside."}, {"test": "[\"Top\",\"Right\",\"Bottom\",\"Left\"].every((x) =&gt; getComputedStyle(document.querySelector(\".box\"))[\"padding\" + x] === \"20px\")", "say": "The box should have 20px of space inside, on all four sides."}]}'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-.box {
+    <section class="step" id="pick-the-best-tag">
+      <h2>Pick the best tag</h2>
+      <p>Which tag is best for the main menu links at the top of a site?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice"><code>&lt;div&gt;</code></button>
+        <button type="button" class="choice"><code>&lt;section&gt;</code></button>
+        <button type="button" class="choice"><code>&lt;nav&gt;</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>&lt;nav&gt;</code> means navigation. Screen readers can jump right to it.</p>
+      </div>
+    </section>
+
+    <section class="step" id="add-space-inside">
+      <h2>Add space inside</h2>
+      <p>This HTML is already on the page:</p>
+      <div class="code"><pre>&lt;div class="box"&gt;Open today&lt;/div&gt;</pre></div>
+      <p>A box can have two kinds of space. <code>margin</code> is <strong>outside</strong> the box and pushes other things away. <code>padding</code> is <strong>inside</strong>, between the edge and the words.</p>
+      <p><strong>Your turn:</strong> give the box <strong>20px</strong> of space between its edge and its words. Add one line.</p>
+      <div class="live" data-live="{&quot;mode&quot;: &quot;css&quot;, &quot;page&quot;: &quot;&lt;div class=\&quot;box\&quot;&gt;Open today&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.box{background:#e4eef8;border:2px solid #4e89bd;width:200px}&quot;, &quot;checks&quot;: [{&quot;test&quot;: &quot;[\&quot;Top\&quot;,\&quot;Right\&quot;,\&quot;Bottom\&quot;,\&quot;Left\&quot;].every((x) =&gt; getComputedStyle(document.querySelector(\&quot;.box\&quot;))[\&quot;margin\&quot; + x] !== \&quot;20px\&quot;)&quot;, &quot;say&quot;: &quot;That added space outside the box. You want the space inside.&quot;}, {&quot;test&quot;: &quot;[\&quot;Top\&quot;,\&quot;Right\&quot;,\&quot;Bottom\&quot;,\&quot;Left\&quot;].every((x) =&gt; getComputedStyle(document.querySelector(\&quot;.box\&quot;))[\&quot;padding\&quot; + x] === \&quot;20px\&quot;)&quot;, &quot;say&quot;: &quot;The box should have 20px of space inside, on all four sides.&quot;}]}">
+        <label>Type your code here:
+          <textarea class="editor" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">.box {
   /* write your code here */
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Run my code</button>
-            <p class="result" role="status"></p>
-            <p class="preview-label">Your page:</p>
-            <iframe
-              class="preview"
-              title="Your page"
-              sandbox="allow-scripts"
-            ></iframe>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>
-              <code>margin</code> is space outside the box.
-              <code>padding</code> is space inside.
-            </p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-.box {
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Run my code</button>
+        <p class="result" role="status"></p>
+        <p class="preview-label">Your page:</p>
+        <iframe class="preview" title="Your page" sandbox="allow-scripts"></iframe>
+      </div>
+      <details><summary>Give me a hint</summary><p>You want space inside, so use <code>padding</code>. Write the property, a colon, the size, and a semicolon.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>.box {
   padding: 20px;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
+}</pre></div></details>
+    </section>
 
-        <section class="step" id="put-cards-in-a-row">
-          <h2>Put cards in a row</h2>
-          <p>This HTML is already on the page:</p>
-          <div class="code">
-            <pre>
-&lt;div class="cards"&gt;
+    <section class="step" id="put-cards-in-a-row">
+      <h2>Put cards in a row</h2>
+      <p>This HTML is already on the page:</p>
+      <div class="code"><pre>&lt;div class="cards"&gt;
   &lt;div class="card"&gt;One&lt;/div&gt;
   &lt;div class="card"&gt;Two&lt;/div&gt;
   &lt;div class="card"&gt;Three&lt;/div&gt;
-&lt;/div&gt;</pre
-            >
-          </div>
-          <p>
-            Use Flexbox to put the three cards side by side, with a 16px gap
-            between them.
-          </p>
-          <div
-            class="live"
-            data-live='{"mode": "css", "page": "&lt;div class=\"cards\"&gt;\n  &lt;div class=\"card\"&gt;One&lt;/div&gt;\n  &lt;div class=\"card\"&gt;Two&lt;/div&gt;\n  &lt;div class=\"card\"&gt;Three&lt;/div&gt;\n&lt;/div&gt;", "css": ".card{background:#e4eef8;border:1px solid #4e89bd;border-radius:8px;padding:12px}", "checks": [{"test": "getComputedStyle(document.querySelector(\".cards\")).display.includes(\"flex\")", "say": "Use display: flex on .cards to turn on Flexbox."}, {"test": "getComputedStyle(document.querySelector(\".cards\")).flexDirection.startsWith(\"row\")", "say": "The cards are stacked. Make the flex-direction a row."}, {"test": "getComputedStyle(document.querySelector(\".cards\")).columnGap === \"16px\"", "say": "The cards are in a row. Now make the gap between them 16px."}]}'
-          >
-            <label
-              >Type your code here:
-              <textarea
-                class="editor"
-                rows="7"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-              >
-.cards {
+&lt;/div&gt;</pre></div>
+      <p><code>display: flex</code> puts the things inside a box side by side. You write it on the <strong>outside</strong> box. <code>gap</code> adds space between them. Here is an example for a menu:</p>
+      <div class="code"><pre>.menu {
+  display: flex;
+  gap: 8px;
+}</pre></div>
+      <p><strong>Your turn:</strong> put the three cards side by side with <strong>16px</strong> between them. Add two lines.</p>
+      <div class="live" data-live="{&quot;mode&quot;: &quot;css&quot;, &quot;page&quot;: &quot;&lt;div class=\&quot;cards\&quot;&gt;\n  &lt;div class=\&quot;card\&quot;&gt;One&lt;/div&gt;\n  &lt;div class=\&quot;card\&quot;&gt;Two&lt;/div&gt;\n  &lt;div class=\&quot;card\&quot;&gt;Three&lt;/div&gt;\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.card{background:#e4eef8;border:1px solid #4e89bd;border-radius:8px;padding:12px}&quot;, &quot;checks&quot;: [{&quot;test&quot;: &quot;getComputedStyle(document.querySelector(\&quot;.cards\&quot;)).display.includes(\&quot;flex\&quot;)&quot;, &quot;say&quot;: &quot;Use display: flex on .cards to turn on Flexbox.&quot;}, {&quot;test&quot;: &quot;getComputedStyle(document.querySelector(\&quot;.cards\&quot;)).flexDirection.startsWith(\&quot;row\&quot;)&quot;, &quot;say&quot;: &quot;The cards are stacked. Make the flex-direction a row.&quot;}, {&quot;test&quot;: &quot;getComputedStyle(document.querySelector(\&quot;.cards\&quot;)).columnGap === \&quot;16px\&quot;&quot;, &quot;say&quot;: &quot;The cards are in a row. Now make the gap between them 16px.&quot;}]}">
+        <label>Type your code here:
+          <textarea class="editor" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">.cards {
   /* write your code here */
-}</textarea
-              >
-            </label>
-            <button type="button" class="btn main check">Run my code</button>
-            <p class="result" role="status"></p>
-            <p class="preview-label">Your page:</p>
-            <iframe
-              class="preview"
-              title="Your page"
-              sandbox="allow-scripts"
-            ></iframe>
-          </div>
-          <details>
-            <summary>Give me a hint</summary>
-            <p>Use <code>display: flex</code>. Then add <code>gap</code>.</p>
-          </details>
-          <details>
-            <summary>Show me one answer</summary>
-            <div class="code">
-              <pre>
-.cards {
+}</textarea>
+        </label>
+        <button type="button" class="btn main check">Run my code</button>
+        <p class="result" role="status"></p>
+        <p class="preview-label">Your page:</p>
+        <iframe class="preview" title="Your page" sandbox="allow-scripts"></iframe>
+      </div>
+      <details><summary>Give me a hint</summary><p>Use the same two lines as the example, but change the gap to <code>16px</code>.</p></details>
+      <details><summary>Show me one answer</summary><div class="code"><pre>.cards {
   display: flex;
   gap: 16px;
-}</pre
-              >
-            </div>
-          </details>
-        </section>
+}</pre></div></details>
+    </section>
 
-        <section class="step" id="phone-or-computer">
-          <h2>Phone or computer?</h2>
-          <div class="code">
-            <pre>
-.cards {
+    <section class="step" id="phone-or-computer">
+      <h2>Phone or computer?</h2>
+      <div class="code"><pre>.cards {
   display: flex;
   flex-direction: column;
 }
@@ -287,31 +142,22 @@
   .cards {
     flex-direction: row;
   }
-}</pre
-            >
-          </div>
-          <p>A phone screen is 400px wide. How do the cards look on it?</p>
-          <div class="quiz" data-answer="0">
-            <button type="button" class="choice">
-              Stacked, one on top of the other
-            </button>
-            <button type="button" class="choice">Side by side in a row</button>
-            <button type="button" class="choice">They disappear</button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              The <code>@media</code> part only works when the screen is 768px
-              or wider. A phone is smaller than that, so it uses
-              <code>column</code>.
-            </p>
-          </div>
-        </section>
+}</pre></div>
+      <p><code>column</code> stacks things. <code>row</code> puts them side by side. The code inside <code>@media (min-width: 768px)</code> only runs when the screen is 768px wide or wider.</p>
+      <p>A phone screen is 400px wide. How do the cards look on it?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">Stacked, one on top of the other</button>
+        <button type="button" class="choice">Side by side in a row</button>
+        <button type="button" class="choice">They disappear</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The <code>@media</code> part only works when the screen is 768px or wider. A phone is smaller than that, so it uses <code>column</code>.</p>
       </div>
+    </section>
 
-      <footer>
-        <span>Not graded. Use whatever helps.</span
-        ><span>Stuck? Ask in our Slack channel.</span>
-      </footer>
-    </div>
-    <script src="app.js"></script>
-  </body>
+  </div>
+
+  <footer><span>Not graded. Use whatever helps.</span><span>Stuck? Ask in our Slack channel.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
 </html>

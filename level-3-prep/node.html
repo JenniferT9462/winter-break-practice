@@ -1,396 +1,201 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Node 101 | Prometheus</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="topbar">
-        <a class="brand" href="index.html"
-          ><img class="brand-logo" src="codex-logo.png" alt="CodeX" />
-          <span
-            >Prometheus<span class="tagline"
-              >The Titan who brought people fire. Keep yours lit.</span
-            ></span
-          ></a
-        >
-        <nav class="topnav" aria-label="Site">
-          <a href="index.html">Home</a><a href="projects.html">Projects</a
-          ><a href="words.html">Words</a>
-        </nav>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node 101 | Prometheus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Prometheus<span class="tagline">The Titan who brought people fire. Keep yours lit.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="words.html">Words</a></nav>
+  </header>
 
-      <p class="crumbs">
-        <a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 3
-        Prep <span aria-hidden="true">›</span> Lesson 1: Node 101
-      </p>
+  <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Level 3 Prep <span aria-hidden="true">›</span> Lesson 1: Node 101</p>
 
-      <div class="lesson" data-lesson="node.html">
-        <section class="step" id="start" data-kind="Read" data-title="Start">
-          <h1>Node 101</h1>
-          <p class="lede">
-            Node.js runs JavaScript outside the browser, right in your terminal.
-          </p>
-          <p>There are 12 short steps. Click <strong>Next</strong> to begin.</p>
-        </section>
+  <div class="lesson" data-lesson="node.html">
 
-        <section
-          class="step"
-          id="what-it-is"
-          data-kind="Read"
-          data-title="What it is"
-        >
-          <h2>What it is</h2>
-          <p>
-            In Level 2, your JavaScript ran because a web page loaded it. Node
-            is a <strong>runtime</strong>, which means a program that runs your
-            code. With Node, you do not need a page.
-          </p>
-        </section>
+    <section class="step" id="start" data-kind="Read" data-title="Start">
+      <h1>Node 101</h1>
+      <p class="lede">Node.js runs JavaScript outside the browser, right in your terminal.</p>
+      <p>There are 13 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
 
-        <section
-          class="step"
-          id="what-you-use-it-for"
-          data-kind="Read"
-          data-title="What you use it for"
-        >
-          <h2>What you use it for</h2>
-          <ul>
-            <li>Run a JavaScript file from the terminal</li>
-            <li>Run the tools that build a React app</li>
-            <li>Build servers and APIs, like the proxy you used in Week 7</li>
-            <li>Read and write files on a computer</li>
-          </ul>
-        </section>
+    <section class="step" id="what-it-is" data-kind="Read" data-title="What it is">
+      <h2>What it is</h2>
+      <p>In Level 2, your JavaScript needed a web page. The browser opened <code>index.html</code>, and the page loaded <code>script.js</code>.</p>
+      <p>Node is another program that can run JavaScript. You give it a file, and it runs the code in your terminal. There is no page and no browser.</p>
+      <p>A program that runs code is called a <strong>runtime</strong>. The browser is one runtime, and Node is another. The language is the same JavaScript you already know.</p>
+    </section>
 
-        <section
-          class="step"
-          id="browser-or-node"
-          data-kind="Read"
-          data-title="Browser or Node?"
-        >
-          <h2>Browser or Node?</h2>
-          <p>It is the same language with different extras.</p>
-          <div class="tbl">
-            <table>
-              <thead>
-                <tr>
-                  <th></th>
-                  <th>Browser</th>
-                  <th>Node</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Variables, functions, arrays</td>
-                  <td>Yes</td>
-                  <td>Yes</td>
-                </tr>
-                <tr>
-                  <td><code>console.log</code></td>
-                  <td>Yes, in DevTools</td>
-                  <td>Yes, in the terminal</td>
-                </tr>
-                <tr>
-                  <td><code>fetch</code></td>
-                  <td>Yes</td>
-                  <td>Yes</td>
-                </tr>
-                <tr>
-                  <td><code>document</code></td>
-                  <td>Yes</td>
-                  <td>No, there is no page</td>
-                </tr>
-                <tr>
-                  <td>Read files</td>
-                  <td>Only files the user picks</td>
-                  <td>Yes</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+    <section class="step" id="what-you-use-it-for" data-kind="Read" data-title="What you use it for">
+      <h2>What you use it for</h2>
+      <p>Some jobs do not need a web page:</p>
+      <ul><li><strong>Run a JavaScript file</strong> from the terminal. You will do this in a few steps.</li><li><strong>Run React tools.</strong> React projects use tools that run in Node, so you need Node before you can start one.</li><li><strong>Build a server.</strong> A server waits for requests and sends back answers. The proxy you put on Render in Week 7 runs on Node.</li><li><strong>Work with files</strong> on a computer, like reading a list from a file.</li></ul>
+    </section>
 
-        <section
-          class="step"
-          id="what-happens-in-node"
-          data-kind="Quiz"
-          data-title="What happens in Node?"
-        >
-          <h2>What happens in Node?</h2>
-          <div class="code">
-            <pre>
-const items = ["Taco", "Burrito"];
+    <section class="step" id="browser-or-node" data-kind="Read" data-title="Browser or Node?">
+      <h2>Browser or Node?</h2>
+      <p>The language is the same. What changes is the extra things each one gives you.</p>
+      <div class="tbl"><table><thead><tr><th></th><th>Browser</th><th>Node</th></tr></thead><tbody>
+<tr><td>Variables, functions, arrays</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><code>console.log</code></td><td>Yes, in DevTools</td><td>Yes, in the terminal</td></tr>
+<tr><td><code>fetch</code></td><td>Yes</td><td>Yes</td></tr>
+<tr><td><code>document</code></td><td>Yes</td><td>No, there is no page</td></tr>
+<tr><td>Read files</td><td>Only files the user picks</td><td>Yes</td></tr>
+</tbody></table></div>
+      <p><code>document</code> means "the web page". Node has no web page, so code like <code>document.getElementById</code> can't work there.</p>
+    </section>
+
+    <section class="step" id="what-happens-in-node" data-kind="Quiz" data-title="What happens in Node?">
+      <h2>What happens in Node?</h2>
+      <div class="code"><pre>const items = ["Taco", "Burrito"];
 console.log(items.length);
-document.title = "Menu";</pre
-            >
-          </div>
-          <p>
-            You run this file with <code>node index.js</code>. What happens?
-          </p>
-          <div class="quiz" data-answer="1">
-            <button type="button" class="choice">
-              It logs 2 and changes the page title.
-            </button>
-            <button type="button" class="choice">
-              It logs 2, then shows an error.
-            </button>
-            <button type="button" class="choice">Nothing happens.</button>
-            <p class="result" role="status"></p>
-            <p class="why" hidden>
-              The first two lines are plain JavaScript, so Node runs them. The
-              last line needs a web page, and Node has no <code>document</code>.
-            </p>
-          </div>
-        </section>
-
-        <section
-          class="step"
-          id="check-if-you-have-it"
-          data-kind="Practice"
-          data-title="Check if you have it"
-        >
-          <h2>Check if you have it</h2>
-          <p>In Git Bash (Windows) or Terminal (Mac):</p>
-          <div class="code">
-            <pre>
-node --version
-npm --version</pre
-            >
-          </div>
-          <p>
-            You should see two version numbers. If you see "command not found",
-            install the <strong>LTS</strong> version from
-            <a
-              href="https://nodejs.org/en/download"
-              target="_blank"
-              rel="noopener"
-              >nodejs.org</a
-            >. Then close the terminal and open it again.
-          </p>
-        </section>
-
-        <section
-          class="step"
-          id="try-it"
-          data-kind="Practice"
-          data-title="Try it"
-        >
-          <h2>Try it</h2>
-          <ol>
-            <li>
-              Make a folder named <code>node-practice</code> and open it in VS
-              Code.
-            </li>
-            <li>Make a file named <code>index.js</code>.</li>
-            <li>Type this in the file and save:</li>
-          </ol>
-          <div class="code">
-            <pre>
-const items = ["Taco", "Burrito", "Nachos"];
-
-for (const item of items) {
-  console.log(`Now serving: ${item}`);
-}</pre
-            >
-          </div>
-          <ol start="4">
-            <li>Open the terminal in VS Code and run:</li>
-          </ol>
-          <div class="code"><pre>node index.js</pre></div>
-          <p><strong>Check:</strong> you see three lines, one for each item.</p>
-          <ol start="5">
-            <li>
-              Now add your own function to the file. Call it and log the result.
-            </li>
-          </ol>
-        </section>
-
-        <section
-          class="step"
-          id="put-the-loop-in-order"
-          data-kind="Puzzle"
-          data-title="Put the loop in order"
-        >
-          <h2>Put the loop in order</h2>
-          <p>Make a program that logs each item.</p>
-          <p>Move the lines with the Up and Down buttons. Then click Check.</p>
-          <ol class="puzzle">
-            <li><code>const items = ["Taco", "Burrito"];</code></li>
-            <li><code>for (const item of items) {</code></li>
-            <li><code> console.log(item);</code></li>
-            <li><code>}</code></li>
-          </ol>
-        </section>
-
-        <section
-          class="step"
-          id="files-and-modules"
-          data-kind="Read"
-          data-title="Files and modules"
-        >
-          <h2>Files and modules</h2>
-          <p>
-            A <strong>module</strong> is a file that shares code with other
-            files. One file exports the code, and another file brings it in. You
-            will do a lot of this in Level 3.
-          </p>
-          <p>
-            You may see two styles. Both are normal. Just do not mix them in one
-            file.
-          </p>
-          <p>Newer style, also used in React:</p>
-          <div class="code"><pre>import { add } from "./math.js";</pre></div>
-          <p>Older style, common in Node:</p>
-          <div class="code">
-            <pre>const { add } = require("./math.js");</pre>
-          </div>
-        </section>
-
-        <section
-          class="step"
-          id="check-yourself"
-          data-kind="Review"
-          data-title="Check yourself"
-        >
-          <h2>Check yourself</h2>
-          <p>Say your answer out loud first. Then open it.</p>
-          <details>
-            <summary>What does Node do?</summary>
-            <p>It runs JavaScript outside the browser.</p>
-          </details>
-          <details>
-            <summary>
-              Why does <code>document.getElementById</code> fail in Node?
-            </summary>
-            <p>There is no web page, so there is no <code>document</code>.</p>
-          </details>
-          <details>
-            <summary>
-              Where does <code>console.log</code> show up in Node?
-            </summary>
-            <p>In the terminal.</p>
-          </details>
-        </section>
-
-        <section
-          class="step"
-          id="common-mix-ups"
-          data-kind="Read"
-          data-title="Common mix-ups"
-        >
-          <h2>Common mix-ups</h2>
-          <div class="pit-grid">
-            <div class="pit">
-              <p class="bad">document is not defined</p>
-              <p class="fix">You ran browser code in Node. Node has no page.</p>
-            </div>
-            <div class="pit">
-              <p class="bad">Cannot find module</p>
-              <p class="fix">
-                You are probably in the wrong folder, or the file name is
-                spelled differently. Run <code>ls</code> to check.
-              </p>
-            </div>
-            <div class="pit">
-              <p class="bad">Node is a new language</p>
-              <p class="fix">
-                It is still JavaScript. Only the place it runs is different.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section
-          class="step"
-          id="videos-and-links"
-          data-kind="Read"
-          data-title="Videos and links"
-        >
-          <h2>Videos and links</h2>
-          <h3>Videos</h3>
-          <div class="links">
-            <a
-              class="lk"
-              href="https://www.youtube.com/watch?v=uVwtVBpw7RQ"
-              target="_blank"
-              rel="noopener"
-              ><span class="lk-top"
-                ><span class="lk-name">What is Node js?</span
-                ><span class="lk-host"
-                  >Programming with Mosh · 4 min</span
-                ></span
-              >
-              <p class="lk-desc">Start here. A short explanation.</p></a
-            >
-            <a
-              class="lk"
-              href="https://www.youtube.com/watch?v=ENrzD9HAZK4"
-              target="_blank"
-              rel="noopener"
-              ><span class="lk-top"
-                ><span class="lk-name">Node.js in 7 Easy Steps</span
-                ><span class="lk-host">Fireship · 16 min</span></span
-              >
-              <p class="lk-desc">
-                A fast tour. Made in 2020, so follow the ideas and not the
-                version numbers.
-              </p></a
-            >
-            <a
-              class="lk"
-              href="https://www.youtube.com/watch?v=32M1al-Y6Ag"
-              target="_blank"
-              rel="noopener"
-              ><span class="lk-top"
-                ><span class="lk-name">Node.js Crash Course</span
-                ><span class="lk-host">Traversy Media · 2 hr 7 min</span></span
-              >
-              <p class="lk-desc">
-                Optional. Goes much deeper than you need right now.
-              </p></a
-            >
-          </div>
-          <h3>Read more</h3>
-          <div class="links">
-            <a
-              class="lk"
-              href="https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
-              target="_blank"
-              rel="noopener"
-              ><span class="lk-top"
-                ><span class="lk-name">Introduction to Node.js</span
-                ><span class="lk-host">nodejs.org</span></span
-              >
-              <p class="lk-desc">The official first page</p></a
-            >
-            <a
-              class="lk"
-              href="https://nodejs.org/en/download"
-              target="_blank"
-              rel="noopener"
-              ><span class="lk-top"
-                ><span class="lk-name">Download Node.js</span
-                ><span class="lk-host">nodejs.org</span></span
-              >
-              <p class="lk-desc">Pick the LTS version</p></a
-            >
-          </div>
-        </section>
+document.title = "Menu";</pre></div>
+      <p>You run this file with <code>node index.js</code>. Node reads it from top to bottom, one line at a time. What happens?</p>
+      <div class="quiz" data-answer="1">
+          <button type="button" class="choice">It logs 2 and changes the page title.</button>
+          <button type="button" class="choice">It logs 2, then shows an error.</button>
+          <button type="button" class="choice">Nothing happens.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The first two lines are plain JavaScript, so Node runs them. The last line needs a web page, and Node has no <code>document</code>.</p>
       </div>
+    </section>
 
-      <footer>
-        <span>Not graded. Use whatever helps.</span
-        ><span>Stuck? Ask in our Slack channel.</span>
-      </footer>
+    <section class="step" id="check-if-you-have-it" data-kind="Practice" data-title="Check if you have it">
+      <h2>Check if you have it</h2>
+      <p>Open your terminal. Use <strong>Git Bash</strong> on Windows, <strong>Terminal</strong> on a Mac, or <strong>Terminal → penguin</strong> on a Chromebook.</p>
+      <p>Run these one at a time:</p>
+      <div class="code"><pre>node --version
+npm --version</pre></div>
+      <p><strong>Check:</strong> you see two version numbers. They look something like <code>v24.11.0</code> and <code>11.6.1</code>. Yours can be different.</p>
+      <p><strong>If you see "command not found":</strong></p>
+      <ol><li>Install the <strong>LTS</strong> version from <a href="https://nodejs.org/en/download" target="_blank" rel="noopener">nodejs.org</a>. LTS is the steady version most people use.</li><li>Close the terminal and open it again.</li><li>Run the two commands again.</li></ol>
+      <p>npm comes with Node, so you only install one thing.</p>
+    </section>
+
+    <section class="step" id="terminal-commands" data-kind="Read" data-title="Terminal commands you need">
+      <h2>Terminal commands you need</h2>
+      <p>You used these in Week 1. Here is a quick reminder, because you will use them for every Node and React project.</p>
+      <div class="tbl"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>Shows which folder you are in</td></tr>
+<tr><td><code>ls</code></td><td>Lists what is in this folder</td></tr>
+<tr><td><code>cd ~</code></td><td>Goes to your home folder</td></tr>
+<tr><td><code>mkdir my-folder</code></td><td>Makes a new folder named <code>my-folder</code></td></tr>
+<tr><td><code>cd my-folder</code></td><td>Goes into that folder</td></tr>
+<tr><td><code>cd ..</code></td><td>Goes back out one folder</td></tr>
+<tr><td><code>code .</code></td><td>Opens this folder in VS Code</td></tr>
+</tbody></table></div>
+      <p><code>mkdir</code> is short for "make directory". <code>cd</code> is short for "change directory". Directory is another word for folder.</p>
+      <p><strong>Watch out:</strong> <code>mkdir</code> makes the folder, but it does not take you inside. You need <code>cd</code> for that.</p>
+      <p>In <code>code .</code>, the dot means "the folder I am in right now". Put a space before the dot.</p>
+      <p><strong>If <code>code .</code> says "command not found":</strong> in VS Code, use <strong>File → Open Folder</strong> and pick your folder. It does the same thing.</p>
+    </section>
+
+    <section class="step" id="try-it" data-kind="Practice" data-title="Try it">
+      <h2>Try it</h2>
+      <p>You will make a folder, write a small program, and run it with Node.</p>
+      <p><strong>Part 1: Make the folder</strong></p>
+      <ol><li>Open your terminal. Run these one at a time:</li></ol>
+      <div class="code"><pre>cd ~
+mkdir node-practice
+cd node-practice
+code .</pre></div>
+      <ol start="2"><li>VS Code opens your new, empty folder. If it asks whether you trust the authors, click <strong>Yes</strong>. You are the author.</li></ol>
+      <p><strong>Part 2: Write the program</strong></p>
+      <ol start="3"><li>In VS Code, make a new file named <code>index.js</code>.</li><li>Type this in the file and save:</li></ol>
+      <div class="code"><pre>const items = ["Taco", "Burrito", "Nachos"];
+
+for (let i = 0; i &lt; items.length; i++) {
+  console.log(`Now serving: ${items[i]}`);
+}</pre></div>
+      <p><strong>Part 3: Run it</strong></p>
+      <ol start="5"><li>In VS Code, click <strong>Terminal → New Terminal</strong>. On Windows, if it says PowerShell, click the small arrow next to the <strong>+</strong> and pick <strong>Git Bash</strong>.</li><li>Run your file:</li></ol>
+      <div class="code"><pre>node index.js</pre></div>
+      <p><strong>Check:</strong> you see this in the terminal:</p>
+      <div class="code"><pre>Now serving: Taco
+Now serving: Burrito
+Now serving: Nachos</pre></div>
+      <p><strong>Part 4: Change it</strong></p>
+      <ol start="7"><li>Add one more food to the <code>items</code> list. Save the file, and then run <code>node index.js</code> again. You should see four lines.</li></ol>
+      <p>Node does not refresh by itself like Live Server does. Save and run the command again each time you change the code.</p>
+    </section>
+
+    <section class="step" id="put-the-loop-in-order" data-kind="Puzzle" data-title="Put the loop in order">
+      <h2>Put the loop in order</h2>
+      <p>Make a program that logs each item. First make the list. Then loop through it.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>const items = ["Taco", "Burrito"];</code></li>
+        <li><code>for (let i = 0; i &lt; items.length; i++) {</code></li>
+        <li><code>  console.log(items[i]);</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="files-and-modules" data-kind="Read" data-title="Files and modules">
+      <h2>Files and modules</h2>
+      <p>Big projects are split into many small files. A <strong>module</strong> is a file that shares some of its code with other files.</p>
+      <p>It takes two steps. One file <strong>exports</strong> the code, which means it offers to share it. Another file <strong>imports</strong> the code, which means it brings it in.</p>
+      <p><strong>File 1: <code>math.js</code> shares a function</strong></p>
+      <div class="code"><pre>function add(a, b) {
+  return a + b;
+}
+
+module.exports = { add };</pre></div>
+      <p><strong>File 2: <code>index.js</code> uses it</strong></p>
+      <div class="code"><pre>const { add } = require("./math.js");
+
+console.log(add(2, 3));</pre></div>
+      <p>When you run <code>node index.js</code>, it logs <code>5</code>. The <code>./</code> means "look in this same folder".</p>
+      <p><strong>You will see a second style in React.</strong> It does the same job with different words:</p>
+      <div class="tbl"><table><thead><tr><th></th><th>Common in Node</th><th>Used in React</th></tr></thead><tbody>
+<tr><td>Share it</td><td><code>module.exports = { add };</code></td><td><code>export { add };</code></td></tr>
+<tr><td>Bring it in</td><td><code>const { add } = require("./math.js");</code></td><td><code>import { add } from "./math.js";</code></td></tr>
+</tbody></table></div>
+      <p>You do not need to memorize these. Just know that both mean "use code from another file", and do not mix them in one file.</p>
+    </section>
+
+    <section class="step" id="check-yourself" data-kind="Review" data-title="Check yourself">
+      <h2>Check yourself</h2>
+      <p>Say your answer out loud first. Then open it.</p>
+      <details><summary>What does Node do?</summary><p>It runs JavaScript outside the browser.</p></details>
+      <details><summary>Why does <code>document.getElementById</code> fail in Node?</summary><p>There is no web page, so there is no <code>document</code>.</p></details>
+      <details><summary>Where does <code>console.log</code> show up in Node?</summary><p>In the terminal.</p></details>
+    </section>
+
+    <section class="step" id="common-mix-ups" data-kind="Read" data-title="Common mix-ups">
+      <h2>Common mix-ups</h2>
+      <div class="pit-grid">
+      <div class="pit"><p class="bad">document is not defined</p><p class="fix">You ran browser code in Node. Node has no page.</p></div>
+      <div class="pit"><p class="bad">Cannot find module</p><p class="fix">You are probably in the wrong folder, or the file name is spelled differently. Run <code>pwd</code> to see where you are and <code>ls</code> to see your files. Use <code>cd</code> to go to the right folder.</p></div>
+      <div class="pit"><p class="bad">I changed the code, but nothing changed</p><p class="fix">Save the file. Then run <code>node index.js</code> again.</p></div>
+      <div class="pit"><p class="bad">Node is a new language</p><p class="fix">It is still JavaScript. Only the place it runs is different.</p></div>
     </div>
-    <script src="app.js"></script>
-  </body>
+    </section>
+
+    <section class="step" id="videos-and-links" data-kind="Read" data-title="Videos and links">
+      <h2>Videos and links</h2>
+      <h3>Videos</h3>
+      <div class="links">
+      <a class="lk" href="https://www.youtube.com/watch?v=uVwtVBpw7RQ" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">What is Node js?</span><span class="lk-host">Programming with Mosh · 4 min</span></span><p class="lk-desc">Start here. A short explanation.</p></a>
+      <a class="lk" href="https://www.youtube.com/watch?v=ENrzD9HAZK4" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Node.js in 7 Easy Steps</span><span class="lk-host">Fireship · 16 min</span></span><p class="lk-desc">A fast tour. Made in 2020, so follow the ideas and not the version numbers.</p></a>
+      <a class="lk" href="https://www.youtube.com/watch?v=32M1al-Y6Ag" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Node.js Crash Course</span><span class="lk-host">Traversy Media · 2 hr 7 min</span></span><p class="lk-desc">Optional. Goes much deeper than you need right now.</p></a>
+    </div>
+      <h3>Read more</h3>
+      <div class="links">
+      <a class="lk" href="https://nodejs.org/en/learn/getting-started/introduction-to-nodejs" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Introduction to Node.js</span><span class="lk-host">nodejs.org</span></span><p class="lk-desc">The official first page</p></a>
+      <a class="lk" href="https://nodejs.org/en/download" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Download Node.js</span><span class="lk-host">nodejs.org</span></span><p class="lk-desc">Pick the LTS version</p></a>
+    </div>
+    </section>
+
+  </div>
+
+  <footer><span>Not graded. Use whatever helps.</span><span>Stuck? Ask in our Slack channel.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
 </html>
